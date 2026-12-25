@@ -1,0 +1,11 @@
+{
+  "name": "show-me-the-coins",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Ali Habibolahi, Digi Alpha",
+  "homepage": "https://digialpha-agency-labs.github.io/show-me-the-coins/",
+  "type": "module",
+  "description": "Check an exchange's proof of reserves, then try to fake one",
+  "scripts": { "test": "node --test test/*.test.js", "build": "node build.js" }
+}

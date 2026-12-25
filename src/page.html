@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="{{canonical}}">
+<link rel="alternate" hreflang="en" href="{{home}}">
+<link rel="alternate" hreflang="fa" href="{{home}}fa/">
+<link rel="alternate" hreflang="x-default" href="{{home}}">
+<link rel="icon" href="data:,">
+<script type="application/ld+json">{{ld}}</script>
+<style>
+{{style}}
+</style>
+</head>
+<body>
+<header>
+  <nav><b>{{name}}</b>
+    <a href="{{other}}" hreflang="{{otherLang}}" lang="{{otherLang}}">{{otherName}}</a></nav>
+  <h1>{{title}}</h1>
+  <p class="answer">{{answer}}</p>
+</header>
+<main>
+  <section id="play" data-seat="customer" aria-label="{{playLabel}}">
+    <div class="seats" role="group" aria-label="{{seatLabel}}">
+      <button type="button" data-seat="customer" aria-pressed="true">{{seatCustomer}}</button>
+      <button type="button" data-seat="exchange" aria-pressed="false">{{seatExchange}}</button>
+    </div>
+    <figure class="stage">
+      <div id="tree" dir="ltr"></div>
+      <p class="statement" id="statement"></p>
+      <figcaption>{{caption}}</figcaption>
+    </figure>
+    <div class="controls">
+      <div class="for-customer">
+        <p class="note" id="cheating" hidden><span></span>
+          <button type="button" class="link" id="fair">{{backToFair}}</button></p>
+        <div class="who" id="who" role="group" aria-label="{{iAm}}"></div>
+        <div class="fields">
+          <label>{{myName}}<input id="my-id" dir="ltr" autocomplete="off" spellcheck="false"></label>
+          <label>{{myBalance}}<input id="my-balance" dir="ltr" inputmode="numeric" autocomplete="off"></label>
+          <label>{{myDate}}<input id="my-date" dir="ltr" autocomplete="off" placeholder="2026-12-31"></label>
+        </div>
+        <button type="button" class="main" id="check">{{checkButton}}</button>
+      </div>
+      <div class="for-exchange">
+        <p class="hole">{{hole}}</p>
+        <div class="tricks" id="tricks" role="group" aria-label="{{trickLabel}}"></div>
+      </div>
+    </div>
+    <div class="outcome">
+      <div class="for-customer">
+        <p class="result" id="result" aria-live="polite"></p>
+        <div class="limits">
+          <div class="yes"><h2>{{provesTitle}}</h2><ul>{{proves}}</ul></div>
+          <div class="no"><h2>{{provesNotTitle}}</h2><ul>{{provesNot}}</ul></div>
+        </div>
+        <p class="leak" id="leak"></p>
+      </div>
+      <div class="for-exchange" id="verdict" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="odds">
+    <div>
+      <h2>{{oddsTitle}}</h2>
+      <p>{{oddsText}}</p>
+      <label class="slide"><span>{{oddsN}} <output id="left-out-value"></output></span>
+        <input type="range" id="left-out" min="0" max="100" value="25"></label>
+      <label class="slide"><span>{{oddsP}} <output id="checks-value"></output></span>
+        <input type="range" id="checks" min="0" max="100" value="63"></label>
+    </div>
+    <div class="hundred">
+      <div id="dots" aria-hidden="true"></div>
+      <p id="odds-result" aria-live="polite"></p>
+    </div>
+    <p class="warn">{{oddsWarn}}</p>
+  </section>
+
+  <section id="code">
+    <h2>{{codeTitle}}</h2>
+    <p>{{codeText}}</p>
+    <div class="actions">
+      <button type="button" id="run-vectors">{{runVectors}}</button>
+      <button type="button" id="save-receipt">{{saveReceipt}}</button>
+      <button type="button" id="save-published">{{savePublished}}</button>
+      <span id="vectors-result" aria-live="polite"></span>
+    </div>
+    <pre dir="ltr" class="cmd"><code id="command"></code></pre>
+    <pre dir="ltr" class="source" tabindex="0" aria-label="verify.js"><code>{{verifier}}</code></pre>
+  </section>
+
+  <section id="holes">
+    <h2>{{holesTitle}}</h2>
+    <p>{{holesText}}</p>
+    <ol class="weak">
+{{weaknesses}}
+    </ol>
+  </section>
+
+  <section class="two">
+    <div><h2>{{trustTitle}}</h2><ul>{{trust}}</ul></div>
+    <div><h2>{{schemesTitle}}</h2><ul>{{schemes}}</ul></div>
+  </section>
+</main>
+<footer><p>{{invented}}</p><p>{{made}}</p></footer>
+<script type="module">
+{{script}}
+</script>
+</body>
+</html>

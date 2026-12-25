@@ -1,0 +1,2106 @@
+[
+ {
+  "name": "honest tree, customer 0",
+  "expect": "counted",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "honest tree, customer 1",
+  "expect": "counted",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "dara@example.com",
+   "balance": "50"
+  },
+  "receipt": {
+   "nonce": "601597f636edc3b5fab99c1c409e85426247c8ddf595ba4ac71e05bba48f49ec",
+   "path": [
+    {
+     "side": "left",
+     "sum": "110",
+     "hash": "62d88151b080c54c5a8b18ae43c424e833746dcc9d3740ea5e4a23478eb96307"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "honest tree, customer 2",
+  "expect": "counted",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "mina@example.com",
+   "balance": "180"
+  },
+  "receipt": {
+   "nonce": "898b743e422144905a6e0abf849b2f91c1492ee0156494e7113b349fdcfef96c",
+   "path": [
+    {
+     "side": "right",
+     "sum": "60",
+     "hash": "19d5a76011200b5bff961d0c6cbe734e4b0353a3ab16479748d2dba9502f803f"
+    },
+    {
+     "side": "left",
+     "sum": "160",
+     "hash": "80b4fd388217ef8fdfb3b63eae2624319370cb85f4838d1dbef42a9c3b4be839"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "honest tree, customer 3",
+  "expect": "counted",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "آوا@example.com",
+   "balance": "60"
+  },
+  "receipt": {
+   "nonce": "f52207c47cf57cd21fa559ce9f1bb37385e769c5d6e12611e4b574ef7482fcdc",
+   "path": [
+    {
+     "side": "left",
+     "sum": "180",
+     "hash": "0bead225147ca1d587472ac210436db0dd742d596db785c29e5d997e8a46c95a"
+    },
+    {
+     "side": "left",
+     "sum": "160",
+     "hash": "80b4fd388217ef8fdfb3b63eae2624319370cb85f4838d1dbef42a9c3b4be839"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "honest tree, customer 4",
+  "expect": "counted",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "zero@example.com",
+   "balance": "0"
+  },
+  "receipt": {
+   "nonce": "ec73742d6ff50fc0c70732faa92604b7bcd318b29a4ea873e713459dbb8fc414",
+   "path": [
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "65b67f7f570b3d5544b78f73625f6cc1749a4cefbdb8b0980eb510eb61ff2a09"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "41f73cc11ba99f149fcf8126a0a3fbd4f623c1817d1ed9b6f52cc91930809c51"
+    },
+    {
+     "side": "left",
+     "sum": "400",
+     "hash": "d9cd229f786c2a3ed2922264b52a8f0abab22622d6cc0e106fbf886a9302cdfb"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "a tree of one",
+  "expect": "counted",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "only@example.com",
+   "balance": "7"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": []
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "7",
+   "root": "3a5b6058acf06fa95d176164fa2484a733593eb2660e29efcd771d2ffdb412b3"
+  }
+ },
+ {
+  "name": "the largest total that fits",
+  "expect": "counted",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "a",
+   "balance": "18446744073709551614"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "1",
+     "hash": "8a07ef11cbf88860973b07f0f969b851d4b86e539edbb4aa472d3a033c3bdaed"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "18446744073709551615",
+   "root": "e1be2b6d9fb8333ecc0806fb1fd700a81e78ffd2457594f19485b4a8ef971f98"
+  }
+ },
+ {
+  "name": "last month's proof, asked about last month",
+  "expect": "counted",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-11-30",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "22e4a08cd576e4ad131d22d42a2055f32a6993eeb70fc256d3b674a642f075ec"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "3a40609e7f61bf7b020117cf9062fd3ccc8f029aac8689f08dc65cf7e20eeca9"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "e6c1e2e01dba54b90702b25b53fa63f079bc2b7ec999d7295d63ab83e3b470b3"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-11-30",
+   "total": "400",
+   "root": "54558b396173b8da31757247c12bb32cac7e0ff3a1dab2fa4b6dac281d2b17cc"
+  }
+ },
+ {
+  "name": "last month's proof, asked about this month",
+  "expect": "other-date",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "22e4a08cd576e4ad131d22d42a2055f32a6993eeb70fc256d3b674a642f075ec"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "3a40609e7f61bf7b020117cf9062fd3ccc8f029aac8689f08dc65cf7e20eeca9"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "e6c1e2e01dba54b90702b25b53fa63f079bc2b7ec999d7295d63ab83e3b470b3"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-11-30",
+   "total": "400",
+   "root": "54558b396173b8da31757247c12bb32cac7e0ff3a1dab2fa4b6dac281d2b17cc"
+  }
+ },
+ {
+  "name": "the proof of another date",
+  "expect": "other-date",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2027-01-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "the same proof with another date printed on it",
+  "expect": "root",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2027-01-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2027-01-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "the proof of another coin",
+  "expect": "other-coin",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "OTHER",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "the same proof with another coin printed on it",
+  "expect": "root",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "OTHER",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "OTHER",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "the proof of another exchange",
+  "expect": "other-exchange",
+  "me": {
+   "exchange": "Another Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "the same proof with another exchange printed on it",
+  "expect": "root",
+  "me": {
+   "exchange": "Another Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Another Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "last month's receipt for this month's root",
+  "expect": "root",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "22e4a08cd576e4ad131d22d42a2055f32a6993eeb70fc256d3b674a642f075ec"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "3a40609e7f61bf7b020117cf9062fd3ccc8f029aac8689f08dc65cf7e20eeca9"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "e6c1e2e01dba54b90702b25b53fa63f079bc2b7ec999d7295d63ab83e3b470b3"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "no date published",
+  "expect": "other-date",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "asked about the date ''",
+  "expect": "my-question",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "asked about the date '31.12.2026'",
+  "expect": "my-question",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "31.12.2026",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "asked about the date '2026-12-31 '",
+  "expect": "my-question",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31 ",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "a coin with a space in it",
+  "expect": "my-question",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN Example",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "asked about no exchange",
+  "expect": "my-question",
+  "me": {
+   "exchange": "",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "somebody else's receipt, same tree",
+  "expect": "total",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "dara@example.com",
+   "balance": "50"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "one letter of the name changed",
+  "expect": "root",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "eva@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "capital letter in the name",
+  "expect": "root",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "Ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "balance one too high",
+  "expect": "total",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "111"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "neighbour's amount lowered to fit a higher balance",
+  "expect": "root",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "111"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "49",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "neighbour on the wrong side",
+  "expect": "root",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "left",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "a neighbour's hash changed",
+  "expect": "root",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "008d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "another nonce",
+  "expect": "root",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "6aa26fb4454a0b93b8f34ba0372df0a3a12c8127f01f560b534e92a1004f7ea4",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "last step missing, its amount is zero",
+  "expect": "root",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "first step missing",
+  "expect": "total",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "published total lowered",
+  "expect": "total",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "300",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "published total written as 0400",
+  "expect": "total",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "0400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "another published root",
+  "expect": "root",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "daaa6a099dd268a724a54b8dffa1674c887eb2cdf0840254d935783e3a370c6a"
+  }
+ },
+ {
+  "name": "nothing published",
+  "expect": "other-exchange",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {}
+ },
+ {
+  "name": "empty name",
+  "expect": "my-id",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "my balance as '-110'",
+  "expect": "my-balance",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "-110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "my balance as '1.5'",
+  "expect": "my-balance",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "1.5"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "my balance as '0110'",
+  "expect": "my-balance",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "0110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "my balance as ''",
+  "expect": "my-balance",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": ""
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "my balance as '1e3'",
+  "expect": "my-balance",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "1e3"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "my balance as '18446744073709551616'",
+  "expect": "my-balance",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "18446744073709551616"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "neighbour's amount as '1.5'",
+  "expect": "bad-amount",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "1.5",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "neighbour's amount as '+50'",
+  "expect": "bad-amount",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "+50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "neighbour's amount as ' 50'",
+  "expect": "bad-amount",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": " 50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "neighbour's amount as '0x32'",
+  "expect": "bad-amount",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "0x32",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "neighbour's amount as '18446744073709551616'",
+  "expect": "bad-amount",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "18446744073709551616",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "neighbour's amount as a JSON number",
+  "expect": "bad-amount",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": 50,
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "side is neither left nor right",
+  "expect": "receipt-form",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "top",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "hash in capital letters",
+  "expect": "receipt-form",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6ABCEEA867296698847BE6C4F33C02163300845026B4A51191BA7B2B02550FA7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "nonce too short",
+  "expect": "receipt-form",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a6014",
+   "path": [
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"
+    },
+    {
+     "side": "right",
+     "sum": "240",
+     "hash": "418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"
+    },
+    {
+     "side": "right",
+     "sum": "0",
+     "hash": "2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "no path",
+  "expect": "receipt-form",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "ava@example.com",
+   "balance": "110"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d"
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "400",
+   "root": "b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"
+  }
+ },
+ {
+  "name": "neighbour below zero",
+  "expect": "bad-amount",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "roya",
+   "balance": "380"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "-180",
+     "hash": "e3c39050b2fa8e094b33ca12850b30d8b2f5187cb809b0b50290fbdc3009a76a"
+    },
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "89960b008dc6f29184e81ca549d376e5d144ae67bcb0f8de0580f947ee653e70"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "250",
+   "root": "3532466acd5ad765bed32b80555d7cc12ca5309438a7b091723eeba08b146258"
+  }
+ },
+ {
+  "name": "neighbour so big that the sum wraps",
+  "expect": "too-big",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "roya",
+   "balance": "380"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "18446744073709551436",
+     "hash": "e3c39050b2fa8e094b33ca12850b30d8b2f5187cb809b0b50290fbdc3009a76a"
+    },
+    {
+     "side": "right",
+     "sum": "50",
+     "hash": "89960b008dc6f29184e81ca549d376e5d144ae67bcb0f8de0580f947ee653e70"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "250",
+   "root": "3532466acd5ad765bed32b80555d7cc12ca5309438a7b091723eeba08b146258"
+  }
+ },
+ {
+  "name": "the same with the true sum published",
+  "expect": "too-big",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "roya",
+   "balance": "380"
+  },
+  "receipt": {
+   "nonce": "77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d",
+   "path": [
+    {
+     "side": "right",
+     "sum": "18446744073709551436",
+     "hash": "e3c39050b2fa8e094b33ca12850b30d8b2f5187cb809b0b50290fbdc3009a76a"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "18446744073709551816",
+   "root": "bbd13c8776fbdc9479c8dd84f9c937d0831d80e938c87ac9b79a76205cff4f26"
+  }
+ },
+ {
+  "name": "each side told its own amount, both sides hashed",
+  "expect": "root",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "dara",
+   "balance": "50"
+  },
+  "receipt": {
+   "nonce": "601597f636edc3b5fab99c1c409e85426247c8ddf595ba4ac71e05bba48f49ec",
+   "path": [
+    {
+     "side": "left",
+     "sum": "330",
+     "hash": "747e498d30a2e54082dcf65cffec9ee5d266e06d19da6a588db0d61274cff367"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "380",
+   "root": "f803c9de13b02f2da33148f956f707e784bd206b62917501d7d4811db579408b"
+  }
+ },
+ {
+  "name": "the same in a tree that hashes only the total",
+  "expect": "root",
+  "me": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "id": "dara",
+   "balance": "50"
+  },
+  "receipt": {
+   "nonce": "601597f636edc3b5fab99c1c409e85426247c8ddf595ba4ac71e05bba48f49ec",
+   "path": [
+    {
+     "side": "left",
+     "sum": "330",
+     "hash": "747e498d30a2e54082dcf65cffec9ee5d266e06d19da6a588db0d61274cff367"
+    }
+   ]
+  },
+  "published": {
+   "exchange": "Example Exchange",
+   "coin": "COIN",
+   "date": "2026-12-31",
+   "total": "380",
+   "root": "4c02663222c0191119acda0f5bb7efe1e6a908b65ad47851b052931e3ed02cc6"
+  }
+ }
+]

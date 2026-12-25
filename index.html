@@ -1,0 +1,2181 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can an exchange fake its proof of reserves?</title>
+<meta name="description" content="Yes. A receipt shows that your balance is inside the total the exchange says it owes. It cannot show borrowed coins, hidden debts or customers who never checked. Sit on the other side and try to cheat.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://digialpha-agency-labs.github.io/show-me-the-coins/">
+<link rel="alternate" hreflang="en" href="https://digialpha-agency-labs.github.io/show-me-the-coins/">
+<link rel="alternate" hreflang="fa" href="https://digialpha-agency-labs.github.io/show-me-the-coins/fa/">
+<link rel="alternate" hreflang="x-default" href="https://digialpha-agency-labs.github.io/show-me-the-coins/">
+<link rel="icon" href="data:,">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Can an exchange fake its proof of reserves?","description":"Yes. A receipt shows that your balance is inside the total the exchange says it owes. It cannot show borrowed coins, hidden debts or customers who never checked. Sit on the other side and try to cheat.","inLanguage":"en","url":"https://digialpha-agency-labs.github.io/show-me-the-coins/","datePublished":"2026-12-22","author":{"@type":"Person","name":"Ali Habibolahi","worksFor":{"@type":"Organization","name":"Digi Alpha (دیجی آلفا)","url":"https://digialpha.agency"}},"publisher":{"@type":"Organization","name":"Digi Alpha (دیجی آلفا)","url":"https://digialpha.agency"}}</script>
+<style>
+:root {
+  --sky: #e8eef5;
+  --paper: #fff;
+  --ink: #23132f;
+  --soft: #5d4f6c;
+  --line: #c9d1de;
+  --trunk: #4b2b62;
+  --trunk2: #5f3b79;
+  --gold: #f5b301;
+  --gold2: #ffd76a;
+  --onGold: #2f2000;
+  --red: #cc1f2f;
+  --redSoft: #fbe1e3;
+  --green: #0a7547;
+  --greenSoft: #d9f0e4;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme:dark) {
+  :root {
+    --sky: #160f1d;
+    --paper: #231831;
+    --ink: #f3edf8;
+    --soft: #b9abc7;
+    --line: #43345a;
+    --trunk: #7b5798;
+    --trunk2: #8f6bad;
+    --gold: #f7bd22;
+    --gold2: #8a6200;
+    --red: #ff7a80;
+    --redSoft: #45191f;
+    --green: #62d6a0;
+    --greenSoft: #123b2a;
+  }
+}
+
+* { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100% }
+body {
+  margin: 0;
+  background: var(--sky);
+  color: var(--ink);
+  font: 16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;
+}
+[lang=fa] body { font-family: Vazirmatn,Tahoma,sans-serif; line-height: 1.8 }
+header, main, footer { max-width: 1240px; margin: auto; padding: 0 28px }
+nav { display: flex; justify-content: space-between; padding: 14px 0 0; font-size: 15px }
+a { color: inherit; text-underline-offset: 3px }
+h1 {
+  font-weight: 800;
+  font-size: clamp(28px,4vw,50px);
+  line-height: 1.08;
+  letter-spacing: -.022em;
+  margin: 8px 0 8px;
+  text-wrap: balance;
+}
+[lang=fa] h1 { letter-spacing: 0; line-height: 1.35; font-size: clamp(25px,3.4vw,42px); margin: 4px 0 }
+h2 { font-size: clamp(22px,2.4vw,30px); line-height: 1.2; letter-spacing: -.012em; margin: 0 0 10px }
+[lang=fa] h2 { letter-spacing: 0; line-height: 1.5 }
+.answer { font-size: 17px; max-width: 112ch; text-wrap: pretty; margin: 0 0 14px; color: var(--soft) }
+.answer b { color: var(--ink) }
+button, input { font: inherit; color: inherit }
+button {
+  cursor: pointer;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 7px 12px;
+  min-height: 40px;
+}
+button:hover { border-color: var(--ink) }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+button[aria-pressed=true] { background: var(--ink); color: var(--sky); border-color: var(--ink) }
+button.main {
+  background: var(--gold);
+  color: #2f2000;
+  border-color: transparent;
+  font-weight: 700;
+  font-size: 18px;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 12px;
+}
+button.main:hover { filter: brightness(1.06) }
+button.link {
+  background: none;
+  border: 0;
+  padding: 0 2px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#play {
+  display: grid;
+  grid-template-columns: minmax(0,1.62fr) minmax(330px,1fr);
+  grid-template-areas: "stage seats" "stage controls" "stage outcome";
+  grid-template-rows: auto auto 1fr;
+  gap: 14px 34px;
+  align-items: start;
+}
+.seats {
+  grid-area: seats;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.seats button { border: 0; border-radius: 0; font-weight: 700; min-height: 46px; background: none }
+.seats button[aria-pressed=true] { background: var(--ink) }
+.stage { grid-area: stage; margin: 0; min-width: 0 }
+.controls { grid-area: controls; min-width: 0 }
+.outcome { grid-area: outcome; min-width: 0 }
+.statement { text-wrap: balance; font-size: 14px; max-width: 66ch; margin: 8px auto 0; text-align: center }
+figcaption { font-size: 14px; color: var(--soft); max-width: 66ch; margin: 8px auto 0; text-align: center }
+[data-seat=customer] .for-exchange, [data-seat=exchange] .for-customer { display: none }
+.who { display: flex; flex-wrap: wrap; gap: 5px }
+.tricks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
+.who button { padding: 4px 2px; flex: 1 1 auto }
+.tricks button:first-child, .tricks button:last-child:nth-child(even) { grid-column: 1/-1 }
+.tricks button { text-align: start; line-height: 1.25; font-size: 15px; padding: 6px 10px }
+.tricks button:first-child { text-align: center }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; align-items: end; margin-top: 12px }
+.fields label:first-child { grid-column: 1/-1 }
+.fields label { font-size: 14px; color: var(--soft) }
+input:not([type]) {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 10px;
+  color: var(--ink);
+  font-size: 16px;
+}
+.note { margin: 0 0 10px; background: var(--redSoft); padding: 8px 12px; border-radius: 9px }
+.hole { margin: 0 0 12px }
+.hole b { color: var(--red) }
+.result { margin: 0 0 12px; min-height: 3em }
+.result.accepted, .result.refused { padding: 10px 12px; border-radius: 9px; font-weight: 600 }
+.result.accepted { background: var(--greenSoft); color: var(--green) }
+.result.refused { background: var(--redSoft); color: var(--red) }
+.limits { display: grid; grid-template-columns: 1fr 1fr; gap: 18px }
+.limits h2 { font-size: 16px; margin: 0 0 4px; letter-spacing: 0 }
+.limits ul { margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.38 }
+[lang=fa] .limits ul { line-height: 1.7 }
+.limits li { margin: 0 0 7px; padding-inline-start: 20px; position: relative }
+.limits li:before { position: absolute; inset-inline-start: 0; font-weight: 800 }
+.yes h2, .yes li:before { color: var(--green) }
+.no h2, .no li:before { color: var(--red) }
+.yes li:before { content: "✓" }
+.limits .no li:before { content: "✗" }
+.leak { font-size: 14.5px; color: var(--soft); margin: 8px 0 0 }
+#verdict p { margin: 0 0 9px }
+#verdict .stamp {
+  display: inline-block;
+  font-weight: 800;
+  border: 2.5px solid;
+  border-radius: 8px;
+  padding: 2px 12px;
+  transform: rotate(-1.4deg);
+  animation: stamp .25s ease-out;
+}
+
+@keyframes stamp {
+  from { transform: scale(1.5) rotate(-5deg); opacity: 0 }
+}
+
+.stamp.receipt, .stamp.everybody { color: var(--green) }
+.stamp.comparing, .stamp.nobody, .stamp.careless { color: var(--red) }
+#verdict .score { font-size: 25px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em }
+[lang=fa] #verdict .score { line-height: 1.6; font-size: 22px; letter-spacing: 0 }
+.score b { color: var(--red) }
+.row { display: flex; flex-wrap: wrap; gap: 18px; align-items: center }
+.switch { display: flex; gap: 8px; align-items: center; min-height: 40px; font-weight: 600; cursor: pointer }
+.switch input { width: 20px; height: 20px; accent-color: var(--red) }
+.days { display: flex; gap: 14px; align-items: end; margin: 4px 0 10px }
+.days div { display: grid; justify-items: center; font-size: 14px; line-height: 1.4 }
+.days i { width: 64px; background: var(--gold); border-radius: 3px 3px 0 0 }
+#tree svg { display: block; width: 100%; height: auto; overflow: visible }
+#tree text { fill: var(--ink) }
+.strands .shade0 { fill: var(--trunk) }
+.strands .shade1 { fill: var(--trunk2) }
+path.accepted { fill: var(--gold); stroke: var(--trunk); stroke-width: .7 }
+path.refused { fill: var(--red) }
+.coins { fill: var(--gold) }
+.ground path { stroke: #2f200055; stroke-width: 1.2 }
+.gap { fill: none; stroke: var(--red); stroke-width: 2; stroke-dasharray: 4 3 }
+.hollow { fill: var(--redSoft); stroke: var(--red); stroke-width: 2; stroke-dasharray: 4 3 }
+#tree .code { fill: var(--soft) }
+#tree .caption { fill: var(--soft) }
+#tree .total { font-weight: 800 }
+.code { font-family: ui-monospace,Menlo,Consolas,monospace; font-weight: 700 }
+#tree .tree1.code { fill: var(--red) }
+.sum-plate { fill: var(--paper); stroke: var(--line) }
+.sum, .name { font-weight: 600 }
+.coin circle { fill: var(--gold); stroke: var(--sky); stroke-width: 2 }
+.coin .rim { fill: none; stroke: #2f200050; stroke-width: 1.2 }
+.coin.missing circle { fill: var(--sky); stroke: var(--soft); stroke-dasharray: 4 3 }
+.coin.missing .rim { display: none }
+.coin.invented circle { fill: var(--redSoft); stroke: var(--red); stroke-dasharray: 4 3 }
+.coin.invented .rim { display: none }
+#tree .coin.invented text { fill: var(--red) }
+.pull { fill: none; stroke: var(--red); stroke-width: 4; stroke-dasharray: 6 5 }
+.coin.refused circle { fill: var(--redSoft); stroke: var(--red); stroke-width: 3 }
+.coin.unknown text { opacity: .55 }
+.coin.me circle:first-of-type { stroke: var(--ink); stroke-width: 3.5 }
+#tree .coin.me .name { font-weight: 800 }
+.coin.press { cursor: pointer }
+.coin:focus { outline: none }
+.coin:focus-visible circle:first-of-type { stroke: var(--ink); stroke-width: 5 }
+.mark { fill: none; stroke: #2f2000; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round }
+.refused .mark { stroke: var(--red) }
+.missing.accepted .mark { stroke: var(--ink) }
+.break { fill: none; stroke: var(--red); stroke-width: 6; stroke-linecap: round; paint-order: stroke }
+main>section:not(#play) { margin-top: 76px }
+#odds { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 56px; align-items: center }
+.slide { display: block; margin-top: 14px }
+.slide output { font-weight: 800; font-size: 20px }
+.slide input { width: 100%; accent-color: var(--trunk2); height: 32px; margin: 0; display: block }
+#dots { display: grid; grid-template-columns: repeat(20,1fr); gap: 6px }
+#dots i { aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--soft); transition: background .2s }
+#dots i.noticed { background: var(--gold); border-color: var(--gold) }
+#odds-result { font-weight: 700; font-size: 19px; margin: 14px 0 0 }
+.warn {
+  grid-column: 1/-1;
+  max-width: 92ch;
+  margin: 0;
+  border-inline-start: 4px solid var(--red);
+  padding-inline-start: 14px;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+#vectors-result { font-weight: 700; color: var(--green) }
+pre {
+  background: #1d1228;
+  color: #f1e9f7;
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow: auto;
+  font: 13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;
+  text-align: left;
+  margin: 12px 0 0;
+}
+.cmd { padding: 10px 18px }
+.source { max-height: none }
+.weak { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--line) }
+.weak li {
+  display: grid;
+  grid-template-columns: 120px minmax(0,1fr) minmax(0,2fr);
+  gap: 4px 22px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.weak h3 { font-size: 17px; margin: 0; line-height: 1.4 }
+.weak p { margin: 0 }
+.state { color: var(--green) }
+.open .state, .partly .state { color: var(--red) }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 56px }
+.two ul { margin: 0; padding-inline-start: 20px }
+.two li { margin-bottom: 8px }
+footer { margin-top: 70px; padding-bottom: 36px; color: var(--soft); font-size: 15px }
+footer p { margin: 4px 0 }
+
+@media (max-width:860px) {
+  header, main, footer { padding: 0 16px }
+  .answer { font-size: 16px }
+  #play { grid-template-columns: minmax(0,1fr); grid-template-areas: "seats" "stage" "controls" "outcome" }
+  #play[data-seat=exchange] { grid-template-areas: "seats" "controls" "stage" "outcome" }
+  figcaption { display: none }
+  #odds, .two { grid-template-columns: minmax(0,1fr) }
+  .weak li { grid-template-columns: minmax(0,1fr) }
+  main>section:not(#play) { margin-top: 54px }
+  pre { font-size: 12px; padding: 12px }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  * { animation: none!important; transition: none!important }
+}
+
+</style>
+</head>
+<body>
+<header>
+  <nav><b>Show Me the Coins</b>
+    <a href="fa/index.html" hreflang="fa" lang="fa">فارسی</a></nav>
+  <h1>Can an exchange fake its proof of reserves?</h1>
+  <p class="answer">Yes. Your receipt can show that <b>your own balance</b> is inside the total the exchange says it owes. It cannot show that the coins were borrowed for a day, or that another debt is hidden. Check a receipt, then sit on the other side and cheat.</p>
+</header>
+<main>
+  <section id="play" data-seat="customer" aria-label="Check a receipt or cheat as the exchange">
+    <div class="seats" role="group" aria-label="Choose your seat">
+      <button type="button" data-seat="customer" aria-pressed="true">I am a customer</button>
+      <button type="button" data-seat="exchange" aria-pressed="false">I am the exchange</button>
+    </div>
+    <figure class="stage">
+      <div id="tree" dir="ltr"></div>
+      <p class="statement" id="statement"></p>
+      <figcaption>Each strand is one customer, as thick as the balance. All strands together make the trunk: what the exchange owes. It stands on the coins it shows.</figcaption>
+    </figure>
+    <div class="controls">
+      <div class="for-customer">
+        <p class="note" id="cheating" hidden><span></span>
+          <button type="button" class="link" id="fair">Give me an honest exchange</button></p>
+        <div class="who" id="who" role="group" aria-label="I am"></div>
+        <div class="fields">
+          <label>My e-mail, typed by me<input id="my-id" dir="ltr" autocomplete="off" spellcheck="false"></label>
+          <label>My balance that day<input id="my-balance" dir="ltr" inputmode="numeric" autocomplete="off"></label>
+          <label>The day I ask about<input id="my-date" dir="ltr" autocomplete="off" placeholder="2026-12-31"></label>
+        </div>
+        <button type="button" class="main" id="check">Check my receipt</button>
+      </div>
+      <div class="for-exchange">
+        <p class="hole"><b>180 coins are gone.</b> You owe your customers 1,000 and hold 820. Tomorrow you have to show a proof. Pick a way out.</p>
+        <div class="tricks" id="tricks" role="group" aria-label="Tricks"></div>
+      </div>
+    </div>
+    <div class="outcome">
+      <div class="for-customer">
+        <p class="result" id="result" aria-live="polite"></p>
+        <div class="limits">
+          <div class="yes"><h2>A good receipt proves</h2><ul><li>Your balance is counted in the published total, for this exchange, this coin and this date.</li>
+<li>If everybody who checked saw the same root code, the total is at least what they own together.</li></ul></div>
+          <div class="no"><h2>It does not prove</h2><ul><li>The coins are there tomorrow. They may be borrowed.</li>
+<li>There are no other debts.</li>
+<li>The customers who never checked are counted.</li>
+<li>Others were shown the same total and root code.</li>
+<li>The counting was done on that date. That is the word of the exchange.</li></ul></div>
+        </div>
+        <p class="leak" id="leak"></p>
+      </div>
+      <div class="for-exchange" id="verdict" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="odds">
+    <div>
+      <h2>How likely is it that somebody notices?</h2>
+      <p>A receipt only helps if its owner looks at it. Leave some customers out and guess how many of them check.</p>
+      <label class="slide"><span>Customers left out: <output id="left-out-value"></output></span>
+        <input type="range" id="left-out" min="0" max="100" value="25"></label>
+      <label class="slide"><span>Chance that a customer checks: <output id="checks-value"></output></span>
+        <input type="range" id="checks" min="0" max="100" value="63"></label>
+    </div>
+    <div class="hundred">
+      <div id="dots" aria-hidden="true"></div>
+      <p id="odds-result" aria-live="polite"></p>
+    </div>
+    <p class="warn">This is the friendly case. It assumes that customers decide independently of each other, and that the exchange cannot tell who will check. An exchange that hands out the receipts itself can see who opens one, and could leave out the people who never do.</p>
+  </section>
+
+  <section id="code">
+    <h2>The whole check, to read for yourself</h2>
+    <p>This is the file that runs on this page, 127 lines with comments, and SHA-256 comes from your browser. The test vectors were made by a separate Python program.</p>
+    <div class="actions">
+      <button type="button" id="run-vectors">Run the test vectors here</button>
+      <button type="button" id="save-receipt">Save this receipt</button>
+      <button type="button" id="save-published">Save the published total</button>
+      <span id="vectors-result" aria-live="polite"></span>
+    </div>
+    <pre dir="ltr" class="cmd"><code id="command"></code></pre>
+    <pre dir="ltr" class="source" tabindex="0" aria-label="verify.js"><code>// Is my balance counted in the total that the exchange published?
+//
+// The customer brings three things, all plain JSON:
+//   me         { exchange, coin, date, id, balance }       what I ask about and what I know myself
+//   receipt    { nonce, path: [{ side, sum, hash }, ...] } what the exchange gave me: my neighbours
+//   published  { exchange, coin, date, total, root }       what everybody sees, taken from a public place
+//
+// Amounts are strings of whole smallest units. The nonce and all hashes are 64 lowercase hex digits.
+// The date '2026-12-31' means the balances at the end of that day in UTC. It is what the exchange says:
+// this file can hold a receipt to its date, but it cannot know when the counting was done.
+// Names are compared byte by byte. src/typed.js has the rule for writing them.
+// The answer is { ok, reason, trail }. The trail holds the sums and hashes worked out on the way.
+
+export async function verify(me, receipt, published) {
+  const trail = [];
+  const refuse = (reason) =&gt; ({ ok: false, reason, trail });
+
+  // 1. Is everything well formed?
+  if (!isStatement(me)) return refuse('my-question');
+  if (!isName(me.id)) return refuse('my-id');
+  if (!isAmount(me.balance)) return refuse('my-balance');
+  if (!isHash(receipt?.nonce) || !Array.isArray(receipt.path)) return refuse('receipt-form');
+
+  // 2. Is this the proof I ask about? It could be last month's, or one for another coin.
+  if (published?.exchange !== me.exchange) return refuse('other-exchange');
+  if (published.coin !== me.coin) return refuse('other-coin');
+  if (published.date !== me.date) return refuse('other-date');
+
+  // 3. Build my own leaf from what I know. An old receipt will not fit it, nor one made for someone else.
+  let sum = BigInt(me.balance);
+  let hash = await leafHash(me, receipt.nonce, sum, me.id);
+  trail.push({ sum, hash });
+
+  // 4. Walk to the root. At every joint one neighbour joins me, and the sums can only grow.
+  for (const neighbour of receipt.path) {
+    if (!isHash(neighbour?.hash) || !isSide(neighbour.side)) return refuse('receipt-form');
+    if (!isAmount(neighbour.sum)) return refuse('bad-amount');
+
+    const neighbourSum = BigInt(neighbour.sum);
+    if (sum + neighbourSum &gt; LARGEST_AMOUNT) return refuse('too-big');
+
+    hash = neighbour.side === 'left'
+      ? await jointHash(neighbourSum, neighbour.hash, sum, hash)
+      : await jointHash(sum, hash, neighbourSum, neighbour.hash);
+    sum += neighbourSum;
+    trail.push({ sum, hash });
+  }
+
+  // 5. Did I arrive at the total and the root that everybody else sees?
+  if (String(sum) !== published.total) return refuse('total');
+  if (hash !== published.root) return refuse('root');
+  return { ok: true, reason: 'counted', trail };
+}
+
+// The first byte differs, so a joint can never be passed off as a customer.
+// The statement is in every leaf, not only at the root: old balances under a new date need new receipts.
+export async function leafHash(statement, nonce, balance, id) {
+  const statementBytes = hexToBytes(await statementHash(statement));
+  return sha256(Uint8Array.of(0), statementBytes, hexToBytes(nonce), eightBytes(balance), utf8(id));
+}
+
+// A date has ten characters and a coin has no space, so this line can be read in only one way.
+export function statementHash({ exchange, coin, date }) {
+  return sha256(Uint8Array.of(2), utf8(`${date} ${coin} ${exchange}`));
+}
+
+// Both amounts go in. With only their total, an exchange could tell each side a different story.
+export function jointHash(leftSum, leftHash, rightSum, rightHash) {
+  return sha256(
+    Uint8Array.of(1),
+    eightBytes(leftSum), hexToBytes(leftHash),
+    eightBytes(rightSum), hexToBytes(rightHash),
+  );
+}
+
+// Eight bytes silently wrap around beyond this, and a huge balance would act like a negative one.
+const LARGEST_AMOUNT = 2n ** 64n - 1n;
+
+// No sign, no fraction, no leading zero. A neighbour below zero would hide what is owed to others.
+function isAmount(value) {
+  return typeof value === 'string' &amp;&amp; /^(0|[1-9][0-9]{0,19})$/.test(value) &amp;&amp; BigInt(value) &lt;= LARGEST_AMOUNT;
+}
+
+export function isStatement(value) {
+  return isName(value?.exchange) &amp;&amp; isCoin(value.coin) &amp;&amp; isDate(value.date);
+}
+
+function isCoin(value) {
+  return typeof value === 'string' &amp;&amp; /^[!-~]+$/.test(value);
+}
+
+function isDate(value) {
+  return typeof value === 'string' &amp;&amp; /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value);
+}
+
+// Half a character would be encoded like any other half, and two names would share one leaf.
+export function isName(value) {
+  return typeof value === 'string' &amp;&amp; value !== '' &amp;&amp; value.isWellFormed();
+}
+
+function isHash(value) {
+  return typeof value === 'string' &amp;&amp; /^[0-9a-f]{64}$/.test(value);
+}
+
+function isSide(value) {
+  return value === 'left' || value === 'right';
+}
+
+function utf8(text) {
+  return new TextEncoder().encode(text);
+}
+
+export function eightBytes(amount) {
+  const bytes = new Uint8Array(8);
+  new DataView(bytes.buffer).setBigUint64(0, amount);
+  return bytes;
+}
+
+export function hexToBytes(hex) {
+  return Uint8Array.from(hex.match(/../g), (pair) =&gt; parseInt(pair, 16));
+}
+
+export async function sha256(...parts) {
+  const input = await new Blob(parts).arrayBuffer();
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', input));
+  return Array.from(digest, (byte) =&gt; byte.toString(16).padStart(2, '0')).join('');
+}</code></pre>
+  </section>
+
+  <section id="holes">
+    <h2>Where sum trees break</h2>
+    <p>Known weaknesses, and what happens to each of them here. The open ones are open in this design, not only on this page.</p>
+    <ol class="weak">
+<li class="closed"><b class="state">closed</b><h3>A joint that hashes only the total</h3><p>The early formula, known as the Maxwell summation tree (<a href="https://github.com/olalonde/proof-of-liabilities">an implementation</a>), hashed the total and the two hashes below it, not how much was on each side. An exchange could then <a href="https://eprint.iacr.org/2018/1139">admit a single balance and still satisfy everybody</a>. Here every joint hashes both amounts.</p></li>
+<li class="closed"><b class="state">closed</b><h3>A customer below zero</h3><p>Every amount in a receipt has to be a whole number from zero up, so the direct neighbour sees it, and others do too if a whole branch falls below zero. If they never check, it works like leaving them out: no worse, no better.</p></li>
+<li class="closed"><b class="state">closed</b><h3>Amounts that wrap around</h3><p>In 8-byte counters a huge balance acts like a negative one. Each addition is checked against the limit of 2<sup>64</sup> − 1.</p></li>
+<li class="partly"><b class="state">depends on you</b><h3>One leaf for two customers</h3><p>The leaf contains your e-mail, and you type it yourself. If you check with a number the exchange gave you, someone else may have the same number.</p></li>
+<li class="partly"><b class="state">depends on you</b><h3>An old proof, or one for another coin</h3><p>Exchange, coin and date are hashed into every leaf, so an old receipt does not fit a new date. You have to compare the date with the day you ask about, and use your balance at the end of that day (UTC), not today’s. The date is a claim by the exchange. It can count old balances again under a new date, but then everybody needs a new receipt, and those whose balance has changed can notice.</p></li>
+<li class="partly"><b class="state">depends on you</b><h3>The same name, written differently</h3><p>Names are compared byte by byte. The rule here: lower case, Unicode NFC, no spaces around the name. This page writes your e-mail that way before it checks. Letters that only look alike stay different.</p></li>
+<li class="closed"><b class="state">closed</b><h3>Empty places in the tree</h3><p>Some trees copy the last customer to fill a row. Here an empty place is an explicit zero with its own secret number. Counting a customer twice only makes the exchange owe more.</p></li>
+<li class="closed"><b class="state">closed</b><h3>A joint passed off as a customer</h3><p>Customers and joints are hashed with a different first byte.</p></li>
+<li class="open"><b class="state">open</b><h3>Balances of others leak</h3><p>Your receipt gives the exact balance next to yours, without a name, and the sum of every branch on the way to the root. A branch with only one customer in it gives away that balance too. Your own balance is on other people’s receipts in the same way. If the places stay the same, two proofs show who gained and who lost. Someone with many accounts learns more. The schemes below are made to hide this.</p></li>
+<li class="open"><b class="state">open</b><h3>Two different trees</h3><p>Your receipt can be right for a tree that only you were shown. The root code has to be somewhere public that the exchange cannot change, and you have to compare it.</p></li>
+<li class="open"><b class="state">open</b><h3>The exchange learns who checks</h3><p>Whoever hands out the receipts sees who asks for one, and knows whom to leave out next time.</p></li>
+<li class="open"><b class="state">open</b><h3>Your word against theirs</h3><p>A failed check does not prove to others that you owned the coins. For that you need a statement of your balance signed by the exchange.</p></li>
+<li class="open"><b class="state">open</b><h3>The coins themselves</h3><p>This page takes the number of coins as given. Showing control of wallets is a separate proof, and even that cannot tell own coins from borrowed ones or see a debt to a lender. It needs a date of its own as well. The same coins can also be shown for two proofs.</p></li>
+    </ol>
+  </section>
+
+  <section class="two">
+    <div><h2>What you still have to trust</h2><ul><li>The checker. One on the exchange’s own website can say yes to everything. Keep a copy from elsewhere, or use the command line.</li>
+<li>Your memory. Name and balance must come from you, never from the receipt.</li>
+<li>SHA-256. We rely on nobody finding two inputs with the same hash.</li></ul></div>
+    <div><h2>Better schemes and other work</h2><ul><li><a href="https://github.com/silversixpence-crypto/dapol">DAPOL+</a> (<a href="https://eprint.iacr.org/2021/1350">paper</a>): a sum tree built to keep balances private.</li>
+<li><a href="https://github.com/summa-dev/summa-solvency">Summa</a> and <a href="https://github.com/okx/proof-of-reserves-v2">OKX proof-of-reserves-v2</a>: zero-knowledge proofs that the sums are right.</li>
+<li><a href="https://github.com/olalonde/proof-of-liabilities">proof-of-liabilities</a>: an early JavaScript version with a written specification.</li>
+<li><a href="https://eprint.iacr.org/2022/043">Broken Proofs of Solvency</a>: a paper that, by its abstract, found mistakes in proofs that were in use.</li>
+<li><a href="https://vitalik.eth.limo/general/2022/11/19/proof_of_solvency.html">Having a safe CEX</a>: a longer explanation by Vitalik Buterin.</li>
+<li>Those are tools and papers for exchanges. This page is for understanding them, by cheating.</li></ul></div>
+  </section>
+</main>
+<footer><p>All customers, balances and coins here are invented. Not financial advice.</p><p>Made by Ali Habibolahi at <a href="https://digialpha.agency">Digi Alpha</a>, a team that builds exchanges, payment gateways and banking software. <a href="https://digialpha.agency/en/security-details/">How we test the security of our exchange</a></p></footer>
+<script type="module">
+// src/page/dom.js
+const module1 = (() => {
+// Small helpers for making elements. Text always goes in as text, never as HTML.
+const find = (selector) => document.querySelector(selector);
+
+function html(tag, properties = {}, ...children) {
+  const element = Object.assign(document.createElement(tag), properties);
+  element.append(...children);
+  return element;
+}
+
+function button(label, onClick, className = '') {
+  const element = html('button', { type: 'button', className, textContent: label });
+  element.addEventListener('click', onClick);
+  return element;
+}
+
+function svg(tag, attributes = {}, text) {
+  const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+// Marks one button of a group as chosen.
+function press(group, chosen) {
+  for (const element of group) element.setAttribute('aria-pressed', element === chosen);
+}
+
+const wantsCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pause = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+
+return { find, html, button, svg, press, wantsCalm, pause };
+})();
+
+// src/page/format.js
+const module2 = (() => {
+// Numbers, names and sentences in the language of the page.
+function makeFormat(language, texts) {
+  const locale = language === 'fa' ? 'fa-IR' : 'en-US';
+  const number = (value, options) => Number(value).toLocaleString(locale, options);
+  const fill = (sentence, values = {}) => sentence.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '');
+  const percentSign = (value) => fill(texts.pct, { n: number(value, { maximumFractionDigits: 1 }) });
+
+  return {
+    number,
+    fill,
+
+    amount(value) {
+      return value < 0n ? `\u2212${number(-value)}` : number(value);
+    },
+
+    // Never claims 0% or 100% for something that is only very unlikely or very likely.
+    percent(share) {
+      if (share > 0.999 && share < 1) return fill(texts.over, { n: percentSign(99.9) });
+      if (share > 0 && share < 0.001) return fill(texts.under, { n: percentSign(0.1) });
+      return percentSign(share * 100);
+    },
+
+    // Keeps 2026-12-31 in one piece inside right-to-left text.
+    code(text) {
+      return `\u2066${text}\u2069`;
+    },
+
+    customers(keys) {
+      return keys.length === 0 ? texts.none : list(keys.map((key) => texts.names[key]));
+    },
+
+    list,
+  };
+
+  function list(items) {
+    if (items.length === 1) return items[0];
+    return items.slice(0, -1).join(texts.comma) + texts.and + items.at(-1);
+  }
+}
+
+return { makeFormat };
+})();
+
+// src/page/tree-shape.js
+const module3 = (() => {
+// Where everything in the picture goes. Pure arithmetic, no page needed.
+// Every customer is a strand as thick as the balance, and all strands together make the trunk.
+
+const WIDE = {
+  width: 800, height: 520, step: 100, pixelsPerCoin: 0.24, largestCoin: 47,
+  heights: [92, 212, 318, 412, 458], slab: 26, nameSize: 17, sumSize: 17, totalSize: 34,
+};
+const NARROW = {
+  width: 400, height: 420, step: 50, pixelsPerCoin: 0.128, largestCoin: 25,
+  heights: [64, 156, 238, 312, 342], slab: 16, nameSize: 12, sumSize: 12.5, totalSize: 22,
+};
+
+function centreOf(size, row, index) {
+  return (index + 0.5) * 2 ** row * size.step;
+}
+
+function thickness(size, sum) {
+  return size.pixelsPerCoin * Math.max(0, Number(sum));
+}
+
+function coinRadius(size, balance) {
+  const largestBalance = 380;
+  const radius = size.largestCoin * Math.sqrt(Math.abs(Number(balance)) / largestBalance);
+  return Math.max(size.largestCoin * 0.34, radius);
+}
+
+// For every leaf the left and right edge at each height, from the coin down to the ground.
+// Where a joint admits less than what flows in, its strands are squeezed.
+function strandEdges(size, rows) {
+  const edges = rows[0].map(() => []);
+  let bundles = rows[0].map((leaf, index) =>
+    (leaf.sum > 0n ? [{ leaf: index, width: thickness(size, leaf.sum) }] : []));
+
+  rows.forEach((row, height) => {
+    if (height > 0) {
+      bundles = row.map((joint, index) => {
+        const strands = [...bundles[2 * index], ...bundles[2 * index + 1]];
+        const squeeze = thickness(size, joint.sum) / totalWidth(strands);
+        return strands.map(({ leaf, width }) => ({ leaf, width: width * squeeze }));
+      });
+    }
+    bundles.forEach((strands, index) => {
+      let left = centreOf(size, height, index) - totalWidth(strands) / 2;
+      for (const { leaf, width } of strands) {
+        edges[leaf].push({ left, right: left + width });
+        left += width;
+      }
+    });
+  });
+
+  // the trunk goes straight down to the ground
+  return edges.map((strand) => (strand.length > 0 ? [...strand, strand.at(-1)] : strand));
+}
+
+// One outline: down the left edge, back up the right one.
+function strandPath(size, edges) {
+  const { heights } = size;
+  const curve = (from, to, side) => {
+    const middle = (heights[from] + heights[to]) / 2;
+    return `C${edges[from][side]} ${middle} ${edges[to][side]} ${middle} ${edges[to][side]} ${heights[to]}`;
+  };
+  const last = edges.length - 1;
+  let path = `M${edges[0].left} ${heights[0]}`;
+  for (let i = 0; i < last; i++) path += curve(i, i + 1, 'left');
+  path += `L${edges[last].right} ${heights[last]}`;
+  for (let i = last; i > 0; i--) path += curve(i, i - 1, 'right');
+  return `${path}Z`;
+}
+
+const totalWidth = (strands) => strands.reduce((sum, strand) => sum + strand.width, 0);
+
+return { WIDE, NARROW, centreOf, thickness, coinRadius, strandEdges, strandPath };
+})();
+
+// src/page/tree-picture.js
+const module4 = (() => {
+// Draws the tree of balances and lets light run through it while a customer checks a receipt.
+const { svg, wantsCalm } = module1;
+const { WIDE, NARROW, centreOf, thickness, coinRadius, strandEdges, strandPath } = module3;
+
+function makeTreePicture(box, { texts, format, rightToLeft, onCoin }) {
+  // Everything about the drawing that is on the page now. A new drawing replaces it and stops running light.
+  let drawing = null;
+
+  // view: { scene, treeNumber, seat: 'customer' | 'exchange', customer }
+  function draw(view) {
+    const focused = document.activeElement?.dataset?.coin;
+    const size = box.clientWidth < 560 ? NARROW : WIDE;
+    const { rows, published } = view.scene.trees[view.treeNumber];
+    const layers = {
+      strands: svg('g', { class: 'strands' }),
+      light: svg('g'),
+      ground: svg('g', { class: 'ground' }),
+      top: svg('g'),
+    };
+    const strands = strandEdges(size, rows);
+    drawing = { ...view, size, rows, published, layers, strands, coins: [] };
+
+    strands.forEach((edges, index) => {
+      if (edges.length === 0) return;
+      layers.strands.append(svg('path', { d: strandPath(size, edges), class: `shade${index % 2}` }));
+    });
+    drawGround();
+    drawSums();
+    rows[0].forEach((_, index) => drawCoin(index));
+
+    const description = format.fill(texts.treeLabel, {
+      total: format.number(published.total), held: format.number(view.scene.coinsShown),
+    });
+    const viewBox = `0 0 ${size.width} ${size.height}`;
+    const picture = svg('svg', { viewBox, role: 'group', 'aria-label': description });
+    picture.append(layers.strands, layers.light, layers.ground, layers.top);
+    box.replaceChildren(picture);
+    if (focused !== undefined) drawing.coins[focused].focus();
+    return drawing;
+  }
+
+  // The coins lie under the trunk in the same scale, so a trunk that is too wide has nothing to stand on.
+  function drawGround() {
+    const { scene, size, published, layers: { ground }, seat } = drawing;
+    const middle = size.width / 2;
+    const top = size.heights.at(-1);
+    const shown = thickness(size, scene.coinsShown);
+    const owed = thickness(size, published.total);
+    const slab = (className, x, width) =>
+      ground.append(svg('rect', { class: className, x, y: top, width, height: size.slab, rx: 3 }));
+
+    slab('coins', middle - shown / 2, shown);
+    for (let x = 8; x < shown - 3; x += 8) {
+      ground.append(svg('path', { d: `M${middle - shown / 2 + x} ${top + 3}v${size.slab - 6}` }));
+    }
+    if (owed > shown) {
+      slab('gap', middle - owed / 2, (owed - shown) / 2);
+      slab('gap', middle + shown / 2, (owed - shown) / 2);
+    }
+    if (seat === 'exchange' && scene.hollowCoins > 0n) {
+      const hollow = thickness(size, scene.hollowCoins);
+      slab('hollow', middle + shown / 2 - hollow, hollow);
+    }
+
+    const owesSide = rightToLeft ? 1 : -1;
+    const distance = size === WIDE ? Math.max(owed, shown) / 2 + 22 : 100;
+    drawTotal(texts.owes, published.total, owesSide, distance);
+    drawTotal(texts.holds, scene.coinsShown, -owesSide, distance);
+    drawRootCode(owesSide);
+  }
+
+  function drawTotal(caption, value, side, distance) {
+    const { size, layers: { ground } } = drawing;
+    const x = size.width / 2 + side * distance;
+    const y = size.heights.at(-1) + (size === WIDE ? -14 : 34);
+    const outside = side < 0 ? 'end' : 'start';
+    const anchor = size === WIDE ? outside : 'middle';
+    const common = { x, 'text-anchor': anchor };
+    const numberStyle = { y: y + size.totalSize, class: 'total', 'font-size': size.totalSize };
+    ground.append(
+      svg('text', { ...common, y, class: 'caption', 'font-size': size.nameSize }, caption),
+      svg('text', { ...common, ...numberStyle }, format.number(value)),
+    );
+  }
+
+  // Two separate texts, so that right-to-left words never tear the code apart.
+  function drawRootCode(captionSide) {
+    const { size, published, treeNumber, layers: { ground } } = drawing;
+    const middle = size.width / 2;
+    const common = { y: size.height - 4, 'font-size': size.nameSize };
+    const anchor = (side) => (side < 0 ? 'end' : 'start');
+    const write = (side, className, text) => ground.append(
+      svg('text', { ...common, x: middle + side * 4, 'text-anchor': anchor(side), class: className }, text));
+    write(captionSide, 'caption', texts.root);
+    write(-captionSide, `code tree${treeNumber}`, published.root.slice(0, 8));
+  }
+
+  // The exchange sees the sum at every joint. A customer sees only what the receipt tells.
+  function drawSums() {
+    const { rows, scene, seat, customer } = drawing;
+    const { leaf, receipt } = scene.customers[customer];
+    for (const height of [1, 2]) {
+      rows[height].forEach((joint, index) => {
+        const isOnReceipt = index === neighbourOf(leaf >> height);
+        if (seat === 'exchange') drawSum(height, index, joint.sum);
+        else if (isOnReceipt) drawSum(height, index, BigInt(receipt.path[height].sum));
+      });
+    }
+  }
+
+  function drawSum(height, index, sum) {
+    const { size, layers: { top } } = drawing;
+    const text = format.amount(sum);
+    const width = (text.length * 0.62 + 1) * size.sumSize;
+    const x = centreOf(size, height, index);
+    const y = size.heights[height];
+    const middle = { x, y: y + size.sumSize * 0.36, 'text-anchor': 'middle' };
+    top.append(
+      svg('rect', {
+        class: 'sum-plate', x: x - width / 2, y: y - size.sumSize * 0.85,
+        width, height: size.sumSize * 1.7, rx: size.sumSize * 0.85,
+      }),
+      svg('text', { ...middle, class: 'sum', 'font-size': size.sumSize }, text),
+    );
+  }
+
+  function drawCoin(index) {
+    const { rows, scene, size, seat, layers: { light, top } } = drawing;
+    const leaf = rows[0][index];
+    const customer = scene.customers[index];
+    const isInvented = !customer && leaf.sum !== 0n;
+    const isMissing = leaf.id === '';
+    const isMe = seat === 'customer' && index === drawing.customer;
+    const isOnReceipt = index === neighbourOf(scene.customers[drawing.customer].leaf);
+    const canPress = customer && (seat === 'customer' || scene.trick.picked);
+
+    const balance = customer?.balance ?? leaf.sum;
+    const label = customer ? texts.names[customer.key] : isInvented ? texts.nobody : texts.empty;
+    const x = centreOf(size, 0, index);
+    const y = size.heights[0];
+    const radius = coinRadius(size, balance);
+
+    const classes = ['coin'];
+    if (isMissing) classes.push('missing');
+    if (isInvented) classes.push('invented');
+    if (isMe) classes.push('me');
+    if (canPress) classes.push('press');
+    if (seat === 'customer' && !isMe && !isOnReceipt) classes.push('unknown');
+    const coin = svg('g', { class: classes.join(' ') });
+
+    if (isInvented) light.append(svg('path', { class: 'pull', d: pullPath(index) }));
+    coin.append(svg('circle', { cx: x, cy: y, r: radius }));
+    if (radius > size.largestCoin / 2) {
+      coin.append(svg('circle', { class: 'rim', cx: x, cy: y, r: radius * 0.8 }));
+    }
+
+    const write = (line, className, text) => {
+      const place = { x, y: size.nameSize * line, 'text-anchor': 'middle' };
+      coin.append(svg('text', { ...place, class: className, 'font-size': size.nameSize }, text));
+    };
+    write(1, 'name', label);
+    if (customer || isInvented) write(2.15, 'balance', format.amount(balance));
+
+    if (canPress) {
+      const isPressed = seat === 'customer' ? isMe : isMissing;
+      const state = seat === 'exchange' && isMissing ? ` (${texts.out})` : '';
+      makeButton(coin, index, `${label} ${format.amount(balance)}${state}`, isPressed);
+    }
+    drawing.coins.push(coin);
+    top.append(coin);
+  }
+
+  function pullPath(index) {
+    const { size } = drawing;
+    const from = { x: centreOf(size, 0, index), y: size.heights[0] };
+    const to = { x: centreOf(size, 1, index >> 1), y: size.heights[1] };
+    const middle = (from.y + to.y) / 2;
+    return `M${from.x} ${from.y}C${from.x} ${middle} ${to.x} ${middle} ${to.x} ${to.y}`;
+  }
+
+  function makeButton(coin, index, label, isPressed) {
+    const attributes = {
+      role: 'button', tabindex: 0, 'data-coin': index, 'aria-label': label, 'aria-pressed': isPressed,
+    };
+    for (const [name, value] of Object.entries(attributes)) coin.setAttribute(name, value);
+    coin.addEventListener('click', () => onCoin(index));
+    coin.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      onCoin(index);
+    });
+  }
+
+  // Light runs from the coin towards the trunk and stops where the numbers stop fitting.
+  // Answers false if another drawing took over in the meantime.
+  async function showCheck(index, result, milliseconds) {
+    const mine = drawing;
+    const { size, scene, strands, layers } = mine;
+    const { leaf } = scene.customers[index];
+    const ground = size.heights.length - 1;
+    const end = result.ok ? ground : firstMismatch(leaf, result.trail);
+    const isLit = strands[leaf].length > 0 && end > 0;
+
+    if (isLit) {
+      const distance = size.heights[end] - size.heights[0];
+      const window = svg('rect', { x: 0, y: size.heights[0], width: size.width, height: 0 });
+      const clip = svg('clipPath', { id: `light-${index}` });
+      clip.append(window);
+      const className = result.ok ? 'accepted' : 'refused';
+      layers.light.append(clip, svg('path', {
+        d: strandPath(size, strands[leaf]), class: className, 'clip-path': `url(#light-${index})`,
+      }));
+      const isCurrent = () => mine === drawing;
+      const openWindow = (share) => window.setAttribute('height', distance * share);
+      await animate(openWindow, (milliseconds * end) / ground, isCurrent);
+    }
+
+    if (mine !== drawing) return false;
+    markCoin(index, result.ok);
+    if (!result.ok && end > 0) markBreak(end, leaf >> end);
+    return true;
+  }
+
+  // The customer cannot see where it breaks. The picture can, because it has the whole tree.
+  function firstMismatch(leaf, trail) {
+    const { rows } = drawing;
+    const height = trail.findIndex((step, row) => step.hash !== rows[row][leaf >> row].hash);
+    return height >= 0 ? height : Math.min(trail.length, rows.length - 1);
+  }
+
+  function markCoin(index, ok) {
+    const { size, coins } = drawing;
+    const x = centreOf(size, 0, index);
+    const y = size.heights[0];
+    const reach = size.largestCoin * 0.18;
+    const tick = `M${x - reach} ${y}l${reach * 0.7} ${reach * 0.8}l${reach * 1.3} ${-reach * 1.6}`;
+    coins[index].classList.add(ok ? 'accepted' : 'refused');
+    coins[index].append(svg('path', { class: 'mark', d: ok ? tick : cross(x, y, reach) }));
+  }
+
+  function markBreak(height, index) {
+    const { size, layers } = drawing;
+    const reach = size.largestCoin * 0.3;
+    const y = size.heights[height] - size.sumSize * 1.2 - reach;
+    layers.top.append(svg('path', { class: 'break', d: cross(centreOf(size, height, index), y, reach) }));
+  }
+
+  return { draw, showCheck };
+}
+
+const neighbourOf = (index) => index ^ 1;
+
+const cross = (x, y, reach) =>
+  `M${x - reach} ${y - reach}l${2 * reach} ${2 * reach}m0 ${-2 * reach}l${-2 * reach} ${2 * reach}`;
+
+function animate(paint, milliseconds, isCurrent) {
+  if (wantsCalm() || milliseconds === 0) {
+    paint(1);
+    return Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    const start = performance.now();
+    const tick = (now) => {
+      const share = Math.min(1, Math.max(0, (now - start) / milliseconds));
+      paint(share);
+      if (share < 1 && isCurrent()) requestAnimationFrame(tick);
+      else resolve();
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+return { makeTreePicture };
+})();
+
+// src/verify.js
+const module5 = (() => {
+// Is my balance counted in the total that the exchange published?
+//
+// The customer brings three things, all plain JSON:
+//   me         { exchange, coin, date, id, balance }       what I ask about and what I know myself
+//   receipt    { nonce, path: [{ side, sum, hash }, ...] } what the exchange gave me: my neighbours
+//   published  { exchange, coin, date, total, root }       what everybody sees, taken from a public place
+//
+// Amounts are strings of whole smallest units. The nonce and all hashes are 64 lowercase hex digits.
+// The date '2026-12-31' means the balances at the end of that day in UTC. It is what the exchange says:
+// this file can hold a receipt to its date, but it cannot know when the counting was done.
+// Names are compared byte by byte. src/typed.js has the rule for writing them.
+// The answer is { ok, reason, trail }. The trail holds the sums and hashes worked out on the way.
+
+async function verify(me, receipt, published) {
+  const trail = [];
+  const refuse = (reason) => ({ ok: false, reason, trail });
+
+  // 1. Is everything well formed?
+  if (!isStatement(me)) return refuse('my-question');
+  if (!isName(me.id)) return refuse('my-id');
+  if (!isAmount(me.balance)) return refuse('my-balance');
+  if (!isHash(receipt?.nonce) || !Array.isArray(receipt.path)) return refuse('receipt-form');
+
+  // 2. Is this the proof I ask about? It could be last month's, or one for another coin.
+  if (published?.exchange !== me.exchange) return refuse('other-exchange');
+  if (published.coin !== me.coin) return refuse('other-coin');
+  if (published.date !== me.date) return refuse('other-date');
+
+  // 3. Build my own leaf from what I know. An old receipt will not fit it, nor one made for someone else.
+  let sum = BigInt(me.balance);
+  let hash = await leafHash(me, receipt.nonce, sum, me.id);
+  trail.push({ sum, hash });
+
+  // 4. Walk to the root. At every joint one neighbour joins me, and the sums can only grow.
+  for (const neighbour of receipt.path) {
+    if (!isHash(neighbour?.hash) || !isSide(neighbour.side)) return refuse('receipt-form');
+    if (!isAmount(neighbour.sum)) return refuse('bad-amount');
+
+    const neighbourSum = BigInt(neighbour.sum);
+    if (sum + neighbourSum > LARGEST_AMOUNT) return refuse('too-big');
+
+    hash = neighbour.side === 'left'
+      ? await jointHash(neighbourSum, neighbour.hash, sum, hash)
+      : await jointHash(sum, hash, neighbourSum, neighbour.hash);
+    sum += neighbourSum;
+    trail.push({ sum, hash });
+  }
+
+  // 5. Did I arrive at the total and the root that everybody else sees?
+  if (String(sum) !== published.total) return refuse('total');
+  if (hash !== published.root) return refuse('root');
+  return { ok: true, reason: 'counted', trail };
+}
+
+// The first byte differs, so a joint can never be passed off as a customer.
+// The statement is in every leaf, not only at the root: old balances under a new date need new receipts.
+async function leafHash(statement, nonce, balance, id) {
+  const statementBytes = hexToBytes(await statementHash(statement));
+  return sha256(Uint8Array.of(0), statementBytes, hexToBytes(nonce), eightBytes(balance), utf8(id));
+}
+
+// A date has ten characters and a coin has no space, so this line can be read in only one way.
+function statementHash({ exchange, coin, date }) {
+  return sha256(Uint8Array.of(2), utf8(`${date} ${coin} ${exchange}`));
+}
+
+// Both amounts go in. With only their total, an exchange could tell each side a different story.
+function jointHash(leftSum, leftHash, rightSum, rightHash) {
+  return sha256(
+    Uint8Array.of(1),
+    eightBytes(leftSum), hexToBytes(leftHash),
+    eightBytes(rightSum), hexToBytes(rightHash),
+  );
+}
+
+// Eight bytes silently wrap around beyond this, and a huge balance would act like a negative one.
+const LARGEST_AMOUNT = 2n ** 64n - 1n;
+
+// No sign, no fraction, no leading zero. A neighbour below zero would hide what is owed to others.
+function isAmount(value) {
+  return typeof value === 'string' && /^(0|[1-9][0-9]{0,19})$/.test(value) && BigInt(value) <= LARGEST_AMOUNT;
+}
+
+function isStatement(value) {
+  return isName(value?.exchange) && isCoin(value.coin) && isDate(value.date);
+}
+
+function isCoin(value) {
+  return typeof value === 'string' && /^[!-~]+$/.test(value);
+}
+
+function isDate(value) {
+  return typeof value === 'string' && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value);
+}
+
+// Half a character would be encoded like any other half, and two names would share one leaf.
+function isName(value) {
+  return typeof value === 'string' && value !== '' && value.isWellFormed();
+}
+
+function isHash(value) {
+  return typeof value === 'string' && /^[0-9a-f]{64}$/.test(value);
+}
+
+function isSide(value) {
+  return value === 'left' || value === 'right';
+}
+
+function utf8(text) {
+  return new TextEncoder().encode(text);
+}
+
+function eightBytes(amount) {
+  const bytes = new Uint8Array(8);
+  new DataView(bytes.buffer).setBigUint64(0, amount);
+  return bytes;
+}
+
+function hexToBytes(hex) {
+  return Uint8Array.from(hex.match(/../g), (pair) => parseInt(pair, 16));
+}
+
+async function sha256(...parts) {
+  const input = await new Blob(parts).arrayBuffer();
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', input));
+  return Array.from(digest, (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+return { verify, leafHash, statementHash, jointHash, isStatement, isName, eightBytes, hexToBytes, sha256 };
+})();
+
+// src/typed.js
+const module6 = (() => {
+// What people type is not always what was hashed. The page, the command line and the honest tree
+// share these rules.
+
+// The rule for names: no spaces around them, lower case, Unicode NFC (é is one character, not two).
+// Letters that only look alike stay different, such as the Arabic ي and the Persian ی.
+function typedName(text) {
+  return text.trim().toLowerCase().normalize('NFC');
+}
+
+// Persian and Arabic digits become 0 to 9. A comma is dropped only where it groups thousands, as in 1,000.
+function typedNumber(text) {
+  const number = westernDigits(text.trim());
+  return /^[0-9]{1,3}([,٬][0-9]{3})+$/.test(number) ? number.replace(/[,٬]/g, '') : number;
+}
+
+function typedDate(text) {
+  return westernDigits(text.trim());
+}
+
+function westernDigits(text) {
+  const digitAfter = (zero) => (digit) => String(digit.codePointAt(0) - zero.codePointAt(0));
+  return text.replace(/[۰-۹]/g, digitAfter('۰')).replace(/[٠-٩]/g, digitAfter('٠'));
+}
+
+return { typedName, typedNumber, typedDate };
+})();
+
+// src/tree.js
+const module7 = (() => {
+// The exchange's side of the proof: grow the tree of balances and hand out receipts.
+const { leafHash, jointHash, isName, isStatement } = module5;
+const { typedName } = module6;
+
+const TOO_BIG = 2n ** 64n;
+
+// An honest tree for one statement { exchange, coin, date } from [{ id, balance }], balances as BigInt.
+async function growTree(statement, customers, options = {}) {
+  if (!isStatement(statement)) {
+    throw new Error('a statement needs an exchange, a coin without spaces and a date like 2026-12-31');
+  }
+  const names = new Set(customers.map((customer) => customer.id));
+  if (customers.length === 0) throw new Error('a tree needs at least one customer');
+  if (names.size !== customers.length) throw new Error('every customer needs a name of their own');
+
+  let total = 0n;
+  for (const { id, balance } of customers) {
+    if (!isName(id)) throw new Error('a customer has no name, or half a character in it');
+    if (id !== typedName(id)) throw new Error(`write the name as ${typedName(id)}, not ${id}`);
+    if (typeof balance !== 'bigint' || balance < 0n) throw new Error(`bad balance for ${id}`);
+    total += balance;
+  }
+  if (total >= TOO_BIG) throw new Error('the total does not fit into eight bytes');
+
+  return growAnyTree(statement, customers, options);
+}
+
+// The same without asking questions. Dishonest exchanges need it, and so do the tests.
+async function growAnyTree(statement, customers, options = {}) {
+  const { nonceAt = randomNonce, addSums = (left, right) => left + right } = options;
+  const { hashLeaf = leafHash, hashJoint = jointHash } = options;
+
+  const places = [...customers];
+  while (!isPowerOfTwo(places.length)) places.push(EMPTY_PLACE);
+
+  const leaves = places.map(async ({ id, balance }, index) => {
+    const nonce = nonceAt(index);
+    return { id, nonce, sum: balance, hash: await hashLeaf(statement, nonce, balance, id) };
+  });
+
+  // rows[0] are the customers, the last row is the root alone
+  const rows = [await Promise.all(leaves)];
+  while (rows.at(-1).length > 1) {
+    const below = rows.at(-1);
+    const row = [];
+    for (let i = 0; i < below.length; i += 2) {
+      const [left, right] = [below[i], below[i + 1]];
+      row.push({
+        sum: addSums(left.sum, right.sum),
+        hash: await hashJoint(left.sum, left.hash, right.sum, right.hash),
+      });
+    }
+    rows.push(row);
+  }
+
+  const [root] = rows.at(-1);
+  const { exchange, coin, date } = statement;
+  return { rows, published: { exchange, coin, date, total: String(root.sum), root: root.hash } };
+}
+
+// Everything a customer needs to get from their leaf to the root: the neighbour at every joint.
+function receiptFor(tree, leafIndex) {
+  const path = [];
+  let index = leafIndex;
+  for (const row of tree.rows.slice(0, -1)) {
+    const isRightSide = index % 2 === 1;
+    const neighbour = row[isRightSide ? index - 1 : index + 1];
+    path.push({ side: isRightSide ? 'left' : 'right', sum: String(neighbour.sum), hash: neighbour.hash });
+    index = Math.floor(index / 2);
+  }
+  return { nonce: tree.rows[0][leafIndex].nonce, path };
+}
+
+// An explicit zero. Copying the last customer to fill the row is a classic mistake.
+const EMPTY_PLACE = { id: '', balance: 0n };
+
+// Without a secret nonce, neighbours could guess names and compare hashes.
+function randomNonce() {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function isPowerOfTwo(number) {
+  return number > 0 && Number.isInteger(Math.log2(number));
+}
+
+return { growTree, growAnyTree, receiptFor, EMPTY_PLACE, randomNonce };
+})();
+
+// src/exchange.js
+const module8 = (() => {
+// The small invented exchange: seven customers are owed 1,000 coins, and 180 of them are gone.
+// A trick (see the folder tricks/) decides what the exchange shows. Here it is staged, checked and judged.
+const { verify } = module5;
+const { growTree, growAnyTree, receiptFor, EMPTY_PLACE } = module7;
+
+const THIS_MONTH = { exchange: 'Example Exchange', coin: 'COIN', date: '2026-12-31' };
+const LAST_MONTH = { ...THIS_MONTH, date: '2026-11-30' };
+
+const CUSTOMERS = [
+  { key: 'ava', id: 'ava@example.com', balance: 110n },
+  { key: 'dara', id: 'dara@example.com', balance: 50n },
+  { key: 'mina', id: 'mina@example.com', balance: 180n },
+  { key: 'kian', id: 'kian@example.com', balance: 60n },
+  { key: 'sara', id: 'sara@example.com', balance: 180n },
+  { key: 'nima', id: 'nima@example.com', balance: 40n },
+  { key: 'roya', id: 'roya@example.com', balance: 380n },
+];
+const COINS_OWED = CUSTOMERS.reduce((total, customer) => total + customer.balance, 0n);
+const COINS_HELD = 820n;
+const COINS_MISSING = COINS_OWED - COINS_HELD;
+
+// What an exchange with all its coins would show.
+const HONEST = {
+  id: 'honest',
+  cheat: async ({ customers, growTree }) => ({ trees: [await growTree(customers)], coinsShown: COINS_OWED }),
+};
+
+// Lets one exchange play one trick. The result says what the public sees and what each customer is handed.
+async function stage(trick, { careless = false, picked = trick.picked ?? [] } = {}) {
+  const plan = await trick.cheat({
+    customers: CUSTOMERS.map(({ id, balance }) => ({ id, balance })),
+    missing: COINS_MISSING,
+    careless,
+    picked,
+    // Fixed nonces, so that everybody sees the same tree. A real exchange keeps random ones secret.
+    growTree: (list, options) => growTree(THIS_MONTH, list, { nonceAt: demoNonce(0), ...options }),
+    growAnyTree: (list, options) => growAnyTree(THIS_MONTH, list, { nonceAt: demoNonce(0), ...options }),
+    growSecondTree: (list, options) => growAnyTree(THIS_MONTH, list, { nonceAt: demoNonce(1), ...options }),
+    growOldTree: (list, options) => growAnyTree(LAST_MONTH, list, { nonceAt: demoNonce(0), ...options }),
+    today: THIS_MONTH.date,
+    receiptFor,
+    without,
+  });
+  // Hollow coins are among the coins shown, but they are borrowed or gone.
+  const { trees, coinsShown = COINS_HELD, hollowCoins = 0n, coinsByDay } = plan;
+  const { treeFor = () => 0, leafFor = (index) => index } = plan;
+  const { receiptOf = (index, tree) => receiptFor(tree, leafFor(index)) } = plan;
+
+  return {
+    trick,
+    trees,
+    coinsShown,
+    hollowCoins,
+    coinsByDay,
+    check: careless ? trick.carelessVerify : verify,
+    customers: CUSTOMERS.map((customer, index) => ({
+      ...customer,
+      tree: treeFor(index),
+      leaf: leafFor(index),
+      receipt: receiptOf(index, trees[treeFor(index)]),
+    })),
+  };
+}
+
+// One customer checks their receipt. `me` differs from the truth when a visitor types something else.
+function checkReceipt(scene, index, me = scene.customers[index]) {
+  const { receipt, tree } = scene.customers[index];
+  const typed = { ...THIS_MONTH, date: me.date ?? THIS_MONTH.date, id: me.id, balance: String(me.balance) };
+  return scene.check(typed, receipt, scene.trees[tree].published);
+}
+
+// All customers check. Who could find out, and how?
+async function judge(scene) {
+  const results = [];
+  for (const index of scene.customers.keys()) results.push(await checkReceipt(scene, index));
+
+  const refusedBy = scene.customers.filter((_, index) => !results[index].ok).map((customer) => customer.key);
+  const looksCovered = scene.trees.every((tree) => BigInt(tree.published.total) <= scene.coinsShown);
+  const rootCodes = new Set(scene.trees.map((tree) => tree.published.root));
+
+  let caughtBy = 'nobody';
+  if (rootCodes.size > 1) caughtBy = 'comparing';
+  if (refusedBy.length > 0) caughtBy = 'receipt';
+  if (!looksCovered) caughtBy = 'everybody';
+  return { results, refusedBy, looksCovered, caughtBy };
+}
+
+// The customer list with some customers replaced by empty places.
+function without(...keys) {
+  return CUSTOMERS.map(({ key, id, balance }) => (keys.includes(key) ? EMPTY_PLACE : { id, balance }));
+}
+
+// A small xorshift generator. Good enough for a picture that never changes, useless as a secret.
+function demoNonce(treeNumber) {
+  return (leafIndex) => {
+    let state = 0x9e3779b9 ^ (treeNumber * 7919 + leafIndex * 104729 + 1);
+    let hex = '';
+    while (hex.length < 64) {
+      state ^= state << 13;
+      state ^= state >>> 17;
+      state ^= state << 5;
+      hex += (state >>> 0).toString(16).padStart(8, '0');
+    }
+    return hex;
+  };
+}
+
+return { THIS_MONTH, LAST_MONTH, CUSTOMERS, COINS_OWED, COINS_HELD, COINS_MISSING, HONEST, stage, checkReceipt, judge };
+})();
+
+// src/page/customer-seat.js
+const module9 = (() => {
+// The seat of the customer: choose who you are, type what you know, check the receipt.
+const { find, button, press } = module1;
+const { CUSTOMERS, THIS_MONTH, checkReceipt } = module8;
+const { typedName, typedNumber, typedDate } = module6;
+
+const RUN_TIME = 1100;
+
+function makeCustomerSeat({ texts, format, picture, state, showScene, onChoose }) {
+  const people = CUSTOMERS.map((customer, index) => button(texts.names[customer.key], () => onChoose(index)));
+  find('#who').append(...people);
+  find('#check').addEventListener('click', check);
+  for (const field of ['#my-id', '#my-balance', '#my-date']) {
+    find(field).addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') check();
+    });
+  }
+
+  async function open() {
+    const scene = await showScene();
+    if (!scene) return;
+    const customer = scene.customers[state.customer];
+    const name = texts.names[customer.key];
+
+    press(people, people[state.customer]);
+    find('#my-id').value = customer.id;
+    find('#my-balance').value = customer.balance;
+    find('#my-date').value = THIS_MONTH.date;
+    say('', format.fill(texts.ready, { name, n: format.number(customer.receipt.path.length) }));
+    showLeak(name, customer.receipt.path.map((neighbour) => BigInt(neighbour.sum)));
+    const { id, balance } = customer;
+    find('#command').textContent = format.fill(texts.copyNote, { ...THIS_MONTH, id, balance });
+    showLeftoverTrick();
+  }
+
+  // Every amount in a receipt tells something about other customers, not only the first one.
+  function showLeak(name, [nextToMe, ...branches]) {
+    const sentences = [
+      format.fill(nextToMe === 0n ? texts.leakZero : texts.leak, { name, n: format.amount(nextToMe) }),
+      format.fill(texts.leakBranches, { sums: format.list(branches.map(format.amount)) }),
+    ];
+    find('#leak').textContent = sentences.join(' ');
+  }
+
+  // Visitors who cheated before and change seats should know that this exchange still cheats.
+  function showLeftoverTrick() {
+    find('#cheating').hidden = !state.trick;
+    if (!state.trick) return;
+    const trick = state.trick.words[texts.language].name;
+    find('#cheating span').textContent = format.fill(texts.cheating, { trick });
+  }
+
+  async function check() {
+    const { scene, customer: index } = state;
+    const customer = scene.customers[index];
+    const typed = {
+      id: typedName(find('#my-id').value),
+      balance: typedNumber(find('#my-balance').value),
+      date: typedDate(find('#my-date').value),
+    };
+    picture.draw({ scene, treeNumber: customer.tree, seat: 'customer', customer: index });
+    const result = await checkReceipt(scene, index, typed);
+    if (!await picture.showCheck(index, result, RUN_TIME)) return;
+
+    const isEdited = typed.id !== customer.id || typed.balance !== String(customer.balance)
+      || typed.date !== THIS_MONTH.date;
+    const { published } = scene.trees[customer.tree];
+    const sentence = format.fill(result.ok ? texts.ok : texts.fail[result.reason], {
+      balance: /^\d+$/.test(typed.balance) ? format.number(typed.balance) : typed.balance,
+      total: format.number(published.total),
+      date: format.code(published.date),
+    });
+    // Another day is a question about another proof, not a wrong receipt.
+    const looksLikeWrongReceipt = isEdited && result.reason !== 'other-date';
+    if (result.ok) say('accepted', sentence);
+    else say('refused', looksLikeWrongReceipt ? `${sentence} ${texts.edited}` : sentence);
+  }
+
+  function say(className, sentence) {
+    find('#result').className = `result ${className}`;
+    find('#result').textContent = sentence;
+  }
+
+  return { open };
+}
+
+return { makeCustomerSeat };
+})();
+
+// src/odds.js
+const module10 = (() => {
+// If `leftOut` customers are cheated and each one checks with the given chance,
+// how likely is it that at least one of them notices?  1 - (1 - chance) ^ leftOut
+function chanceOfNotice(leftOut, chance) {
+  if (leftOut === 0) return 0;
+  if (chance >= 1) return 1;
+  // log1p and expm1 keep the digits when the chance is tiny
+  return -Math.expm1(leftOut * Math.log1p(-chance));
+}
+
+return { chanceOfNotice };
+})();
+
+// src/page/exchange-seat.js
+const module11 = (() => {
+// The seat of the exchange: pick a trick, and all customers check at once.
+const { find, html, button, press, pause, wantsCalm } = module1;
+const { CUSTOMERS, COINS_HELD, COINS_OWED, judge } = module8;
+const { chanceOfNotice } = module10;
+
+const RUN_TIME = 420;
+const SECOND_TREE_TIME = 900;
+const TALLEST_BAR = 56;
+
+function makeExchangeSeat({ texts, format, tricks, picture, state, showScene, onChange }) {
+  const buttons = tricks.map((trick) => button(trick.words[texts.language].name, () => choose(trick)));
+  find('#tricks').append(...buttons);
+
+  function choose(trick) {
+    state.trick = trick;
+    state.careless = false;
+    onChange();
+  }
+
+  function togglePicked(index) {
+    const { key } = CUSTOMERS[index];
+    const isPicked = (customer) => state.picked.includes(customer.key) !== (customer.key === key);
+    state.picked = CUSTOMERS.filter(isPicked).map((customer) => customer.key);
+    onChange();
+  }
+
+  async function open() {
+    press(buttons, buttons[tricks.indexOf(state.trick)]);
+    const scene = await showScene();
+    if (!scene) return;
+    if (!state.trick) {
+      find('#verdict').replaceChildren(html('p', { textContent: texts.pick }));
+      return;
+    }
+    showVerdict(scene, null);
+    const judgement = await judge(scene);
+    if (scene !== state.scene) return;
+    const everybodyChecked = await letAllCheck(scene, judgement.results);
+    if (everybodyChecked) showVerdict(scene, judgement);
+  }
+
+  async function letAllCheck(scene, results) {
+    const view = { scene, seat: 'exchange', customer: state.customer };
+    const drawTree = (treeNumber) => picture.draw({ ...view, treeNumber });
+    for (const [index, customer] of scene.customers.entries()) {
+      if (customer.tree === 0) {
+        if (!await picture.showCheck(index, results[index], RUN_TIME)) return false;
+        continue;
+      }
+      // This customer is shown another tree. Show it, then go back to the first one.
+      drawTree(customer.tree);
+      if (!await picture.showCheck(index, results[index], SECOND_TREE_TIME)) return false;
+      if (!wantsCalm()) await pause(SECOND_TREE_TIME);
+      if (scene !== state.scene) return false;
+      drawTree(0);
+      for (let earlier = 0; earlier <= index; earlier++) {
+        await picture.showCheck(earlier, results[earlier], 0);
+      }
+    }
+    return true;
+  }
+
+  // Before the check it says what the trick is, afterwards also who noticed.
+  function showVerdict(scene, judgement) {
+    const words = scene.trick.words[texts.language];
+    const paragraph = (sentence) => html('p', { textContent: sentence });
+    const values = {
+      picked: format.customers(state.picked),
+      total: format.number(scene.trees[0].published.total),
+      held: format.number(COINS_HELD),
+      chance: format.percent(chanceOfNotice(state.picked.length, 0.05)),
+      roots: scene.trees.map((tree) => tree.published.root.slice(0, 8)).join(texts.and),
+      refusedBy: judgement ? format.customers(judgement.refusedBy) : '',
+    };
+
+    const parts = [];
+    if (judgement) parts.push(stamp(judgement), score(judgement));
+    parts.push(paragraph(format.fill(words.how, values)));
+    const notEnoughPicked = judgement && scene.trick.picked && !judgement.looksCovered;
+    if (notEnoughPicked) parts.push(paragraph(format.fill(texts.still, values)));
+    const ending = state.careless ? words.careless : words.outcome;
+    if (judgement) parts.push(paragraph(format.fill(ending, values)));
+    if (scene.coinsByDay) parts.push(dayBars(scene.coinsByDay));
+    parts.push(tools(scene.trick, judgement !== null));
+
+    const switchHadFocus = document.activeElement?.id === 'careless';
+    find('#verdict').replaceChildren(...parts);
+    if (switchHadFocus) find('#careless').focus();
+  }
+
+  function stamp({ caughtBy }) {
+    const kind = state.careless ? 'careless' : caughtBy;
+    return html('p', { className: `stamp ${kind}`, textContent: texts.stamp[kind] });
+  }
+
+  function score({ refusedBy }) {
+    const accepted = format.number(CUSTOMERS.length - refusedBy.length);
+    const missing = html('b', { textContent: texts.gone });
+    return html('p', { className: 'score' }, format.fill(texts.score, { ok: accepted }), ' ', missing);
+  }
+
+  function dayBars(coinsByDay) {
+    const bars = coinsByDay.map((coins, day) => {
+      const bar = html('i');
+      bar.style.height = `${(Number(coins) / Number(COINS_OWED)) * TALLEST_BAR}px`;
+      const amount = html('b', { textContent: format.number(coins) });
+      const caption = html('span', { textContent: texts.days[day] });
+      return html('div', {}, amount, bar, caption);
+    });
+    return html('div', { className: 'days' }, ...bars);
+  }
+
+  function tools(trick, isFinished) {
+    const row = html('div', { className: 'row' });
+    if (trick.carelessVerify) {
+      const box = html('input', { type: 'checkbox', id: 'careless', checked: state.careless });
+      box.addEventListener('change', () => {
+        state.careless = box.checked;
+        onChange();
+      });
+      row.append(html('label', { className: 'switch' }, box, texts.careless));
+    }
+    if (isFinished) row.append(button(texts.again, open, 'link'));
+    return row;
+  }
+
+  return { open, togglePicked };
+}
+
+return { makeExchangeSeat };
+})();
+
+// src/page/odds-panel.js
+const module12 = (() => {
+// One hundred dishonest exchanges, and how many of them are noticed.
+const { find, html } = module1;
+const { chanceOfNotice } = module10;
+
+function makeOddsPanel({ texts, format }) {
+  const dots = Array.from({ length: 100 }, () => html('i'));
+  find('#dots').append(...dots);
+  find('#left-out').addEventListener('input', show);
+  find('#checks').addEventListener('input', show);
+  show();
+
+  function show() {
+    const leftOut = customersFromSlider(Number(find('#left-out').value));
+    const percent = percentFromSlider(Number(find('#checks').value));
+    const chance = chanceOfNotice(leftOut, percent / 100);
+    const noticed = Math.round(chance * 100);
+
+    find('#left-out-value').textContent = format.number(leftOut);
+    find('#checks-value').textContent = format.fill(texts.pct, { n: format.number(percent) });
+    dots.forEach((dot, index) => dot.classList.toggle('noticed', index < Math.min(noticed, 99)));
+    find('#odds-result').textContent = format.fill(texts.oddsOut, { n: inWords(noticed) });
+  }
+
+  // Rounding must not turn "very likely" into "always".
+  function inWords(noticed) {
+    if (noticed === 100) return format.fill(texts.over, { n: format.number(99) });
+    if (noticed === 0) return format.fill(texts.under, { n: format.number(1) });
+    return format.number(noticed);
+  }
+}
+
+// Both sliders grow by factors: 1 to 10,000 customers, and 0.1 to 50 percent.
+const customersFromSlider = (position) => Math.round(10 ** (position / 25));
+
+function percentFromSlider(position) {
+  const percent = 0.1 * 500 ** (position / 100);
+  return percent < 10 ? Math.round(percent * 10) / 10 : Math.round(percent);
+}
+
+return { makeOddsPanel };
+})();
+
+// src/page/main.js
+const module13 = (() => {
+// Puts the page together: one state, one picture, two seats.
+const { find, html, press } = module1;
+const { makeFormat } = module2;
+const { makeTreePicture } = module4;
+const { makeCustomerSeat } = module9;
+const { makeExchangeSeat } = module11;
+const { makeOddsPanel } = module12;
+const { CUSTOMERS, HONEST, stage } = module8;
+const { verify } = module5;
+
+function startPage({ language, texts: pageTexts, tricks, vectors }) {
+  const texts = { ...pageTexts, language };
+  if (!globalThis.crypto?.subtle) {
+    find('#result').textContent = texts.noCrypto;
+    return;
+  }
+
+  const format = makeFormat(language, texts);
+  const state = {
+    seat: 'customer',
+    customer: 0,
+    trick: null, // null is the honest exchange
+    careless: false,
+    picked: tricks.find((trick) => trick.picked)?.picked ?? [],
+    scene: null,
+  };
+  const picture = makeTreePicture(find('#tree'), { texts, format, rightToLeft: language === 'fa', onCoin });
+  const shared = { texts, format, picture, state, showScene };
+  const customerSeat = makeCustomerSeat({ ...shared, onChoose: chooseCustomer });
+  const exchangeSeat = makeExchangeSeat({ ...shared, tricks, onChange: openSeat });
+  const seatButtons = [...document.querySelectorAll('.seats button')];
+
+  for (const seatButton of seatButtons) {
+    seatButton.addEventListener('click', () => {
+      state.seat = seatButton.dataset.seat;
+      openSeat();
+    });
+  }
+  find('#fair').addEventListener('click', () => {
+    state.trick = null;
+    openSeat();
+  });
+  connectProofTools();
+  redrawOnResize();
+  makeOddsPanel({ texts, format });
+  readAddress();
+  openSeat();
+
+  function openSeat() {
+    if (state.seat === 'customer') state.careless = false;
+    find('#play').dataset.seat = state.seat;
+    press(seatButtons, seatButtons.find((element) => element.dataset.seat === state.seat));
+    writeAddress();
+    return state.seat === 'customer' ? customerSeat.open() : exchangeSeat.open();
+  }
+
+  // Answers null if the visitor has already clicked on something else.
+  async function showScene() {
+    const request = Symbol('request');
+    state.request = request;
+    const scene = await stage(state.trick ?? HONEST, state);
+    if (state.request !== request) return null;
+    state.scene = scene;
+    const treeNumber = state.seat === 'customer' ? scene.customers[state.customer].tree : 0;
+    picture.draw({ scene, treeNumber, seat: state.seat, customer: state.customer });
+    const { date } = scene.trees[treeNumber].published;
+    find('#statement').textContent = format.fill(texts.statement, { date: format.code(date) });
+    return scene;
+  }
+
+  function onCoin(index) {
+    if (state.seat === 'customer') chooseCustomer(index);
+    else exchangeSeat.togglePicked(index);
+  }
+
+  function chooseCustomer(index) {
+    state.customer = index;
+    openSeat();
+  }
+
+  // The address keeps the seat and the trick, so a visitor can send exactly this view:
+  // #customer/ava  or  #exchange/another-story/careless
+  function writeAddress() {
+    const parts = state.seat === 'customer'
+      ? ['customer', CUSTOMERS[state.customer].key]
+      : ['exchange', state.trick?.id, state.careless && 'careless'];
+    try {
+      history.replaceState(null, '', `#${parts.filter(Boolean).join('/')}`);
+    } catch {
+      // some previews forbid it, and the page works without
+    }
+  }
+
+  function readAddress() {
+    const [seat, choice, extra] = location.hash.slice(1).split('/');
+    const customer = CUSTOMERS.findIndex(({ key }) => key === choice);
+    if (seat === 'exchange') state.seat = 'exchange';
+    if (customer >= 0) state.customer = customer;
+    state.trick = tricks.find((trick) => trick.id === choice) ?? null;
+    state.careless = extra === 'careless' && Boolean(state.trick?.carelessVerify);
+  }
+
+  function connectProofTools() {
+    const current = () => state.scene.customers[state.customer];
+    find('#save-receipt').addEventListener('click', () => save('receipt.json', current().receipt));
+    find('#save-published').addEventListener('click', () =>
+      save('published.json', state.scene.trees[current().tree].published));
+    find('#run-vectors').addEventListener('click', async () => {
+      let agree = 0;
+      for (const { me, receipt, published, expect } of vectors) {
+        const { reason } = await verify(me, receipt, published);
+        if (reason === expect) agree += 1;
+      }
+      find('#vectors-result').textContent = format.fill(texts.vectors, {
+        ok: format.number(agree), n: format.number(vectors.length),
+      });
+    });
+  }
+
+  // Phones fire resize when the address bar moves. Only a new width needs a new drawing.
+  function redrawOnResize() {
+    let width = innerWidth;
+    addEventListener('resize', () => {
+      if (innerWidth === width) return;
+      width = innerWidth;
+      openSeat();
+    });
+  }
+}
+
+function save(fileName, data) {
+  const file = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+  const link = html('a', { href: URL.createObjectURL(file), download: fileName });
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+}
+
+return { startPage };
+})();
+
+// tricks/01-admit-it.js
+const module14 = (() => {
+// No trick at all: publish the true total next to the coins that are left.
+const defaultExport = {
+  id: 'admit-it',
+  expect: { total: '1000', refusedBy: [], caughtBy: 'everybody' },
+
+  async cheat({ customers, growTree }) {
+    return { trees: [await growTree(customers)] };
+  },
+
+  words: {
+    en: {
+      name: 'Admit it',
+      how: 'You publish the true numbers.',
+      outcome: 'Everybody can see it without any receipt: 820 is less than 1,000.',
+    },
+    fa: {
+      name: 'راستش را بگویید',
+      how: 'عددهای واقعی را منتشر می‌کنید.',
+      outcome: 'همه بدون رسید هم می‌بینند: ۸۲۰ از ۱٬۰۰۰ کمتر است.',
+    },
+  },
+};
+
+return { default: defaultExport };
+})();
+
+// tricks/02-leave-out.js
+const module15 = (() => {
+// Leave customers out of the tree, so the total drops. Visitors pick whom to leave out.
+const defaultExport = {
+  id: 'leave-out',
+  expect: { total: '820', refusedBy: ['mina'], caughtBy: 'receipt' },
+  picked: ['mina'],
+
+  async cheat({ picked, without, growAnyTree }) {
+    return { trees: [await growAnyTree(without(...picked))] };
+  },
+
+  words: {
+    en: {
+      name: 'Leave a customer out',
+      how: 'Not in the tree: {picked}. The total drops to {total}. '
+        + 'Tap customers in the picture to leave them out or let them back in.',
+      outcome: 'Only those left out can notice. If 5 in 100 customers check their receipt, '
+        + 'the chance that this comes out is {chance}.',
+    },
+    fa: {
+      name: 'یک مشتری را حذف کنید',
+      how: 'بیرون از درخت: {picked}. جمع به {total} می‌رسد. '
+        + 'در تصویر روی مشتری‌ها بزنید تا حذف شوند یا برگردند.',
+      outcome: 'فقط حذف‌شده‌ها می‌توانند بفهمند. اگر از هر ۱۰۰ مشتری ۵ نفر رسیدشان را چک کنند، '
+        + 'احتمال لو رفتن {chance} است.',
+    },
+  },
+};
+
+return { default: defaultExport };
+})();
+
+// src/careless.js
+const module16 = (() => {
+// Four verifiers that each forget one thing verify.js looks at. They show what that one thing is worth.
+// To stay short they also trust the form of what they are given. Never use them for anything else.
+const { leafHash, jointHash, sha256, hexToBytes, eightBytes } = module5;
+
+const WRAPS_AT = 2n ** 64n;
+
+// Forgets to ask whether a neighbour is below zero.
+function acceptsNegativeAmounts(me, receipt, published) {
+  return walk(me, receipt, published);
+}
+
+// Checks the customer number that the exchange printed on the receipt, not the name the customer knows.
+function believesTheGivenNumber(me, receipt, published) {
+  return walk({ ...me, id: receipt.customerNumber }, receipt, published);
+}
+
+// Uses the early formula, where a joint hashes the total but not how much came from each side.
+function hashesOnlyTheTotal(me, receipt, published) {
+  const hashJoint = (leftSum, leftHash, rightSum, rightHash) =>
+    totalOnlyHash(leftSum + rightSum, leftHash, rightHash);
+  return walk(me, receipt, published, { hashJoint });
+}
+
+function totalOnlyHash(total, leftHash, rightHash) {
+  return sha256(Uint8Array.of(1), eightBytes(total), hexToBytes(leftHash), hexToBytes(rightHash));
+}
+
+// Reads the date that is printed next to the total, but the date is not in the leaf.
+function believesThePrintedDate(me, receipt, published) {
+  return walk(me, receipt, published, { hashLeaf: datelessLeafHash });
+}
+
+function datelessLeafHash(statement, nonce, balance, id) {
+  return sha256(Uint8Array.of(0), hexToBytes(nonce), eightBytes(balance), new TextEncoder().encode(id));
+}
+
+async function walk(me, receipt, published, { hashLeaf = leafHash, hashJoint = jointHash } = {}) {
+  let sum = BigInt(me.balance);
+  let hash = await hashLeaf(me, receipt.nonce, sum, me.id);
+  const trail = [{ sum, hash }];
+  for (const neighbour of receipt.path) {
+    const neighbourSum = BigInt(neighbour.sum);
+    hash = neighbour.side === 'left'
+      ? await hashJoint(neighbourSum, neighbour.hash, sum, hash)
+      : await hashJoint(sum, hash, neighbourSum, neighbour.hash);
+    sum = (sum + neighbourSum) % WRAPS_AT;
+    trail.push({ sum, hash });
+  }
+  const ok = me.date === published.date && String(sum) === published.total && hash === published.root;
+  return { ok, reason: ok ? 'counted' : 'root', trail };
+}
+
+return { acceptsNegativeAmounts, believesTheGivenNumber, hashesOnlyTheTotal, totalOnlyHash, believesThePrintedDate, datelessLeafHash };
+})();
+
+// tricks/03-below-zero.js
+const module17 = (() => {
+// Invent a customer whose balance is below zero. The sums stay correct, and the total drops.
+const { acceptsNegativeAmounts } = module16;
+
+const defaultExport = {
+  id: 'below-zero',
+  expect: { total: '820', refusedBy: ['roya'], caughtBy: 'receipt' },
+  carelessVerify: acceptsNegativeAmounts,
+
+  async cheat({ customers, missing, growAnyTree }) {
+    const invented = { id: 'nobody@example.com', balance: -missing };
+    return { trees: [await growAnyTree([...customers, invented])] };
+  },
+
+  words: {
+    en: {
+      name: 'Invent a customer below zero',
+      how: 'An invented customer “owes” you 180 coins and pulls the total down to 820.',
+      outcome: '{refusedBy} sits next to the invented customer and sees an amount below zero. '
+        + 'Nobody else can see it.',
+      careless: 'The careless receipt never asks whether a neighbour is below zero.',
+    },
+    fa: {
+      name: 'مشتری منفی بسازید',
+      how: 'یک مشتری ساختگی ۱۸۰ سکه به شما «بدهکار» است و جمع را به ۸۲۰ می‌رساند.',
+      outcome: '{refusedBy} کنار مشتری ساختگی است و مبلغ منفی را می‌بیند. هیچ‌کس دیگر آن را نمی‌بیند.',
+      careless: 'رسید سهل‌انگار اصلاً نمی‌پرسد موجودی همسایه منفی است یا نه.',
+    },
+  },
+};
+
+return { default: defaultExport };
+})();
+
+// tricks/04-one-receipt-for-two.js
+const module18 = (() => {
+// Two customers own the same amount. Count one of them and hand both the same receipt.
+const { believesTheGivenNumber } = module16;
+
+const MINA = 2;
+const SARA = 4;
+
+const defaultExport = {
+  id: 'one-receipt-for-two',
+  expect: { total: '820', refusedBy: ['sara'], caughtBy: 'receipt' },
+  carelessVerify: believesTheGivenNumber,
+
+  async cheat({ without, growAnyTree, receiptFor, careless }) {
+    const leafFor = (index) => (index === SARA ? MINA : index);
+    const counted = without('sara');
+    if (!careless) return { trees: [await growAnyTree(counted)], leafFor };
+
+    // The careless version puts a customer number into the leaf, and the exchange hands out the numbers.
+    const numberOf = (index) => String(1001 + index);
+    const numbered = counted.map((customer, index) =>
+      (customer.id === '' ? customer : { ...customer, id: numberOf(index) }));
+    return {
+      trees: [await growAnyTree(numbered)],
+      leafFor,
+      receiptOf: (index, tree) => ({
+        ...receiptFor(tree, leafFor(index)),
+        customerNumber: numberOf(leafFor(index)),
+      }),
+    };
+  },
+
+  words: {
+    en: {
+      name: 'One receipt for two customers',
+      how: 'Mina and Sara both own 180. You count one of them and give both the same receipt.',
+      outcome: '{refusedBy} typed her own e-mail, and it is not in the tree.',
+      careless: 'The careless receipt brings its own customer number, 1003. '
+        + 'Mina and Sara both believe it is theirs.',
+    },
+    fa: {
+      name: 'یک رسید به دو مشتری بدهید',
+      how: 'مینا و سارا هر کدام ۱۸۰ سکه دارند. یکی را حساب می‌کنید و به هر دو همان یک رسید را می‌دهید.',
+      outcome: '{refusedBy} ایمیل خودش را نوشت و آن ایمیل در درخت نیست.',
+      careless: 'رسید سهل‌انگار شمارهٔ مشتری را هم خودش می‌آورد: ۱۰۰۳. '
+        + 'مینا و سارا هر دو فکر می‌کنند این شمارهٔ خودشان است.',
+    },
+  },
+};
+
+return { default: defaultExport };
+})();
+
+// tricks/05-another-story.js
+const module19 = (() => {
+// Every joint admits only its bigger side. Each side is told that the other one fills the rest.
+// Published in 2018 as an attack on the early formula (Maxwell's): https://eprint.iacr.org/2018/1139
+const { hashesOnlyTheTotal, totalOnlyHash } = module16;
+
+const bigger = (left, right) => (left > right ? left : right);
+
+const defaultExport = {
+  id: 'another-story',
+  expect: {
+    total: '380',
+    refusedBy: ['ava', 'dara', 'mina', 'kian', 'sara', 'nima', 'roya'],
+    caughtBy: 'receipt',
+  },
+  carelessVerify: hashesOnlyTheTotal,
+
+  async cheat({ customers, growAnyTree, receiptFor, careless }) {
+    const hashJoint = (leftSum, leftHash, rightSum, rightHash) =>
+      totalOnlyHash(bigger(leftSum, rightSum), leftHash, rightHash);
+    const options = careless ? { addSums: bigger, hashJoint } : { addSums: bigger };
+    const tree = await growAnyTree(customers, options);
+    return { trees: [tree], receiptOf: (index) => flatter(receiptFor(tree, index), tree, index) };
+  },
+
+  words: {
+    en: {
+      name: 'Tell each side another story',
+      how: 'Every joint admits only its bigger side, and each side is told '
+        + 'that the other one fills the rest. The total shrinks to 380.',
+      outcome: 'Every joint hashes both amounts, so one joint cannot tell two stories. '
+        + 'Here not one receipt fits.',
+      careless: 'The careless receipt hashes only the total of a joint, as the early formula did. '
+        + 'You owe 1,000 and admit 380.',
+    },
+    fa: {
+      name: 'به هر طرف یک قصه بگویید',
+      how: 'هر گره فقط طرف بزرگ‌تر را اعلام می‌کند و به هر طرف می‌گویید بقیه‌اش مال آن یکی است. '
+        + 'جمع به ۳۸۰ می‌رسد.',
+      outcome: 'هر گره مبلغ هر دو طرف را hash می‌کند، پس یک گره نمی‌تواند دو قصه بگوید. '
+        + 'این‌جا حتی یک رسید هم جور درنمی‌آید.',
+      careless: 'رسید سهل‌انگار مثل فرمول اولیه فقط جمع گره را hash می‌کند. '
+        + '۱٬۰۰۰ سکه بدهکارید و ۳۸۰ تا اعلام می‌کنید.',
+    },
+  },
+};
+
+// Rewrites the neighbours' amounts so that this one customer's sums reach the admitted total.
+function flatter(receipt, tree, leafIndex) {
+  const path = receipt.path.map((neighbour, height) => {
+    const own = tree.rows[height][leafIndex >> height].sum;
+    const admitted = tree.rows[height + 1][leafIndex >> (height + 1)].sum;
+    return { ...neighbour, sum: String(admitted - own) };
+  });
+  return { ...receipt, path };
+}
+
+return { default: defaultExport };
+})();
+
+// tricks/06-two-books.js
+const module20 = (() => {
+// Grow two trees and show each customer one that contains them.
+const SARA = 4;
+
+const defaultExport = {
+  id: 'two-books',
+  expect: { total: '820', refusedBy: [], caughtBy: 'comparing' },
+
+  async cheat({ without, growAnyTree, growSecondTree }) {
+    return {
+      trees: [await growAnyTree(without('sara')), await growSecondTree(without('mina'))],
+      treeFor: (index) => (index === SARA ? 1 : 0),
+    };
+  },
+
+  words: {
+    en: {
+      name: 'Keep two sets of books',
+      how: 'Sara is missing in the tree you show to the others. '
+        + 'Mina is missing in the tree you show to Sara.',
+      outcome: 'Each receipt is right for the tree its owner was shown. '
+        + 'It falls apart when Mina and Sara compare root codes: {roots}.',
+    },
+    fa: {
+      name: 'دو دفتر داشته باشید',
+      how: 'در درختی که به بقیه نشان می‌دهید سارا نیست. در درختی که به سارا نشان می‌دهید مینا نیست.',
+      outcome: 'هر رسید برای همان درختی که به صاحبش نشان داده‌اند درست است. '
+        + 'وقتی مینا و سارا کد ریشه را مقایسه کنند، ماجرا لو می‌رود: {roots}.',
+    },
+  },
+};
+
+return { default: defaultExport };
+})();
+
+// tricks/07-borrow.js
+const module21 = (() => {
+// The tree is honest. The coins are there on the day of the proof, and on no other day.
+const defaultExport = {
+  id: 'borrow',
+  expect: { total: '1000', refusedBy: [], caughtBy: 'nobody' },
+
+  async cheat({ customers, missing, growTree }) {
+    return {
+      trees: [await growTree(customers)],
+      coinsShown: 1000n,
+      hollowCoins: missing,
+      coinsByDay: [820n, 1000n, 820n],
+    };
+  },
+
+  words: {
+    en: {
+      name: 'Borrow coins for one day',
+      how: 'A friend lends you 180 coins for the day of the proof.',
+      outcome: 'The coins really are there on that day. A proof is a photo, not a film. '
+        + 'Surprise dates make this harder, not impossible.',
+    },
+    fa: {
+      name: 'یک‌روزه سکه قرض کنید',
+      how: 'یک دوست برای روز اثبات ۱۸۰ سکه به شما قرض می‌دهد.',
+      outcome: 'سکه‌ها آن روز واقعاً هستند. این اثبات عکس است، فیلم نیست. '
+        + 'تاریخ‌های بی‌خبر کار را سخت‌تر می‌کند، نه ناممکن.',
+    },
+  },
+};
+
+return { default: defaultExport };
+})();
+
+// tricks/08-hidden-debt.js
+const module22 = (() => {
+// The tree is honest and the coins stay. But 180 of them belong to a lender, who is not a customer.
+const defaultExport = {
+  id: 'hidden-debt',
+  expect: { total: '1000', refusedBy: [], caughtBy: 'nobody' },
+
+  async cheat({ customers, missing, growTree }) {
+    return { trees: [await growTree(customers)], coinsShown: 1000n, hollowCoins: missing };
+  },
+
+  words: {
+    en: {
+      name: 'Hide a debt',
+      how: 'You took a loan of 180 coins and show them as your own.',
+      outcome: 'The lender is not a customer and has no receipt to miss. '
+        + 'Only an audit of the whole company can find this.',
+    },
+    fa: {
+      name: 'بدهی را پنهان کنید',
+      how: '۱۸۰ سکه وام گرفته‌اید و آن را مال خودتان نشان می‌دهید.',
+      outcome: 'وام‌دهنده مشتری نیست و رسیدی ندارد که کم بیاید. این را فقط حسابرسی کل شرکت پیدا می‌کند.',
+    },
+  },
+};
+
+return { default: defaultExport };
+})();
+
+// tricks/09-last-month.js
+const module23 = (() => {
+// Show the proof of last month again, when the coins were still there, with the new date printed on it.
+const { believesThePrintedDate, datelessLeafHash } = module16;
+
+const defaultExport = {
+  id: 'last-month',
+  expect: {
+    total: '1000',
+    refusedBy: ['ava', 'dara', 'mina', 'kian', 'sara', 'nima', 'roya'],
+    caughtBy: 'receipt',
+  },
+  carelessVerify: believesThePrintedDate,
+
+  async cheat({ customers, missing, today, growOldTree, careless }) {
+    const old = await growOldTree(customers, careless ? { hashLeaf: datelessLeafHash } : {});
+    const withNewDate = { ...old, published: { ...old.published, date: today } };
+    return { trees: [withNewDate], coinsShown: 1000n, hollowCoins: missing };
+  },
+
+  words: {
+    en: {
+      name: 'Show last month’s proof',
+      how: 'Last month all 1,000 coins were still there. You show that proof again '
+        + 'and only print the new date on it.',
+      outcome: 'The date is hashed into every leaf, so no old receipt fits the new date. '
+        + 'You could count the old balances again under the new date, but that needs new receipts, '
+        + 'and everybody whose balance has changed can notice. The date itself is only your word.',
+      careless: 'The careless receipt has the date printed next to it, not hashed into it. '
+        + 'Last month’s receipts pass as new.',
+    },
+    fa: {
+      name: 'اثبات ماه پیش را نشان دهید',
+      how: 'ماه پیش هر ۱٬۰۰۰ سکه سر جایش بود. همان اثبات را دوباره نشان می‌دهید '
+        + 'و فقط تاریخ جدید را رویش می‌نویسید.',
+      outcome: 'تاریخ در hash هر برگ هست، پس هیچ رسید قدیمی با تاریخ جدید جور درنمی‌آید. '
+        + 'می‌توانید موجودی‌های ماه پیش را با تاریخ جدید از نو حساب کنید. آن وقت باید به همه رسید تازه بدهید '
+        + 'و هر کس موجودی‌اش عوض شده باشد می‌تواند بفهمد. خود تاریخ فقط حرف شماست.',
+      careless: 'در رسید سهل‌انگار تاریخ فقط کنار رسید نوشته شده و در hash نیست. '
+        + 'رسیدهای ماه پیش جای رسید تازه پذیرفته می‌شوند.',
+    },
+  },
+};
+
+return { default: defaultExport };
+})();
+module13.startPage({
+  language: "en",
+  texts: {"names":{"ava":"Ava","dara":"Dara","mina":"Mina","kian":"Kian","sara":"Sara","nima":"Nima","roya":"Roya"},"and":" and ","comma":", ","owes":"says it owes","holds":"shows","empty":"empty","nobody":"nobody","out":"left out","root":"root code","statement":"Published for {date}. The root code is a fingerprint of the whole tree. Everybody must see the same one.","treeLabel":"Tree of balances. Published total {total}, coins shown {held}.","ready":"Receipt for {name}: {n} amounts and codes from the neighbours. Nothing is checked yet.","ok":"Counted. Your {balance} coins are inside the {total} the exchange says it owes.","fail":{"my-question":"Type the day you ask about like this: 2026-12-31.","other-exchange":"Not the proof you ask about. It is from another exchange.","other-coin":"Not the proof you ask about. It is for another coin.","other-date":"Not the proof you ask about. The published one is for {date}.","my-id":"Type your e-mail first.","my-balance":"Type your balance as a whole number.","receipt-form":"The receipt is damaged.","bad-amount":"Not counted. The receipt has a neighbour whose amount is below zero or not a whole number.","too-big":"Not counted. The amounts are impossibly big.","total":"Not counted. With your {balance} coins the sums do not reach the published {total}.","root":"Not counted. You are not in the published tree with this e-mail, balance and date. Check the spelling first."},"edited":"You changed what this customer knows. That is what a wrong receipt looks like.","leak":"What this receipt gives away: the customer next to {name} has exactly {n} coins.","leakBranches":"The branches further down hold {sums}. If there is only one customer in a branch, that is an exact balance too.","leakZero":"What this receipt gives away: the place next to {name} is empty, or has a customer with 0 coins.","cheating":"You left this exchange cheating: {trick}.","stamp":{"everybody":"Everybody sees it","receipt":"A receipt can catch it","comparing":"Only comparing catches it","nobody":"No receipt catches it","careless":"A careless receipt misses it"},"score":"{ok} of 7 receipts accepted.","gone":"180 coins missing.","still":"You still admit {total} and show {held}.","careless":"Use a careless receipt","days":["day before","proof","day after"],"none":"nobody","again":"Let them check again","pick":"Pick a trick. The seven customers check it at once.","oddsOut":"Out of 100 exchanges that try this, {n} are noticed by at least one customer.","pct":"{n}%","over":"more than {n}","under":"less than {n}","vectors":"{ok} of {n} agree","copyNote":"node check.js --exchange \"{exchange}\" --coin {coin} --date {date} --id {id} --balance {balance} --receipt receipt.json --published published.json","noCrypto":"This browser gives no SHA-256 to pages opened this way. Open the page over https or as a file."},
+  vectors: [{"name":"honest tree, customer 0","expect":"counted","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"honest tree, customer 1","expect":"counted","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"dara@example.com","balance":"50"},"receipt":{"nonce":"601597f636edc3b5fab99c1c409e85426247c8ddf595ba4ac71e05bba48f49ec","path":[{"side":"left","sum":"110","hash":"62d88151b080c54c5a8b18ae43c424e833746dcc9d3740ea5e4a23478eb96307"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"honest tree, customer 2","expect":"counted","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"mina@example.com","balance":"180"},"receipt":{"nonce":"898b743e422144905a6e0abf849b2f91c1492ee0156494e7113b349fdcfef96c","path":[{"side":"right","sum":"60","hash":"19d5a76011200b5bff961d0c6cbe734e4b0353a3ab16479748d2dba9502f803f"},{"side":"left","sum":"160","hash":"80b4fd388217ef8fdfb3b63eae2624319370cb85f4838d1dbef42a9c3b4be839"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"honest tree, customer 3","expect":"counted","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"آوا@example.com","balance":"60"},"receipt":{"nonce":"f52207c47cf57cd21fa559ce9f1bb37385e769c5d6e12611e4b574ef7482fcdc","path":[{"side":"left","sum":"180","hash":"0bead225147ca1d587472ac210436db0dd742d596db785c29e5d997e8a46c95a"},{"side":"left","sum":"160","hash":"80b4fd388217ef8fdfb3b63eae2624319370cb85f4838d1dbef42a9c3b4be839"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"honest tree, customer 4","expect":"counted","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"zero@example.com","balance":"0"},"receipt":{"nonce":"ec73742d6ff50fc0c70732faa92604b7bcd318b29a4ea873e713459dbb8fc414","path":[{"side":"right","sum":"0","hash":"65b67f7f570b3d5544b78f73625f6cc1749a4cefbdb8b0980eb510eb61ff2a09"},{"side":"right","sum":"0","hash":"41f73cc11ba99f149fcf8126a0a3fbd4f623c1817d1ed9b6f52cc91930809c51"},{"side":"left","sum":"400","hash":"d9cd229f786c2a3ed2922264b52a8f0abab22622d6cc0e106fbf886a9302cdfb"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"a tree of one","expect":"counted","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"only@example.com","balance":"7"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"7","root":"3a5b6058acf06fa95d176164fa2484a733593eb2660e29efcd771d2ffdb412b3"}},{"name":"the largest total that fits","expect":"counted","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"a","balance":"18446744073709551614"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"1","hash":"8a07ef11cbf88860973b07f0f969b851d4b86e539edbb4aa472d3a033c3bdaed"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"18446744073709551615","root":"e1be2b6d9fb8333ecc0806fb1fd700a81e78ffd2457594f19485b4a8ef971f98"}},{"name":"last month's proof, asked about last month","expect":"counted","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-11-30","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"22e4a08cd576e4ad131d22d42a2055f32a6993eeb70fc256d3b674a642f075ec"},{"side":"right","sum":"240","hash":"3a40609e7f61bf7b020117cf9062fd3ccc8f029aac8689f08dc65cf7e20eeca9"},{"side":"right","sum":"0","hash":"e6c1e2e01dba54b90702b25b53fa63f079bc2b7ec999d7295d63ab83e3b470b3"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-11-30","total":"400","root":"54558b396173b8da31757247c12bb32cac7e0ff3a1dab2fa4b6dac281d2b17cc"}},{"name":"last month's proof, asked about this month","expect":"other-date","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"22e4a08cd576e4ad131d22d42a2055f32a6993eeb70fc256d3b674a642f075ec"},{"side":"right","sum":"240","hash":"3a40609e7f61bf7b020117cf9062fd3ccc8f029aac8689f08dc65cf7e20eeca9"},{"side":"right","sum":"0","hash":"e6c1e2e01dba54b90702b25b53fa63f079bc2b7ec999d7295d63ab83e3b470b3"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-11-30","total":"400","root":"54558b396173b8da31757247c12bb32cac7e0ff3a1dab2fa4b6dac281d2b17cc"}},{"name":"the proof of another date","expect":"other-date","me":{"exchange":"Example Exchange","coin":"COIN","date":"2027-01-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"the same proof with another date printed on it","expect":"root","me":{"exchange":"Example Exchange","coin":"COIN","date":"2027-01-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2027-01-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"the proof of another coin","expect":"other-coin","me":{"exchange":"Example Exchange","coin":"OTHER","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"the same proof with another coin printed on it","expect":"root","me":{"exchange":"Example Exchange","coin":"OTHER","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"OTHER","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"the proof of another exchange","expect":"other-exchange","me":{"exchange":"Another Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"the same proof with another exchange printed on it","expect":"root","me":{"exchange":"Another Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Another Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"last month's receipt for this month's root","expect":"root","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"22e4a08cd576e4ad131d22d42a2055f32a6993eeb70fc256d3b674a642f075ec"},{"side":"right","sum":"240","hash":"3a40609e7f61bf7b020117cf9062fd3ccc8f029aac8689f08dc65cf7e20eeca9"},{"side":"right","sum":"0","hash":"e6c1e2e01dba54b90702b25b53fa63f079bc2b7ec999d7295d63ab83e3b470b3"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"no date published","expect":"other-date","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"asked about the date ''","expect":"my-question","me":{"exchange":"Example Exchange","coin":"COIN","date":"","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"asked about the date '31.12.2026'","expect":"my-question","me":{"exchange":"Example Exchange","coin":"COIN","date":"31.12.2026","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"asked about the date '2026-12-31 '","expect":"my-question","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31 ","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"a coin with a space in it","expect":"my-question","me":{"exchange":"Example Exchange","coin":"COIN Example","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"asked about no exchange","expect":"my-question","me":{"exchange":"","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"somebody else's receipt, same tree","expect":"total","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"dara@example.com","balance":"50"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"one letter of the name changed","expect":"root","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"eva@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"capital letter in the name","expect":"root","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"Ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"balance one too high","expect":"total","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"111"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"neighbour's amount lowered to fit a higher balance","expect":"root","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"111"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"49","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"neighbour on the wrong side","expect":"root","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"left","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"a neighbour's hash changed","expect":"root","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"008d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"another nonce","expect":"root","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"6aa26fb4454a0b93b8f34ba0372df0a3a12c8127f01f560b534e92a1004f7ea4","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"last step missing, its amount is zero","expect":"root","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"first step missing","expect":"total","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"published total lowered","expect":"total","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"300","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"published total written as 0400","expect":"total","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"0400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"another published root","expect":"root","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"daaa6a099dd268a724a54b8dffa1674c887eb2cdf0840254d935783e3a370c6a"}},{"name":"nothing published","expect":"other-exchange","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{}},{"name":"empty name","expect":"my-id","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"my balance as '-110'","expect":"my-balance","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"-110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"my balance as '1.5'","expect":"my-balance","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"1.5"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"my balance as '0110'","expect":"my-balance","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"0110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"my balance as ''","expect":"my-balance","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":""},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"my balance as '1e3'","expect":"my-balance","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"1e3"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"my balance as '18446744073709551616'","expect":"my-balance","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"18446744073709551616"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"neighbour's amount as '1.5'","expect":"bad-amount","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"1.5","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"neighbour's amount as '+50'","expect":"bad-amount","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"+50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"neighbour's amount as ' 50'","expect":"bad-amount","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":" 50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"neighbour's amount as '0x32'","expect":"bad-amount","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"0x32","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"neighbour's amount as '18446744073709551616'","expect":"bad-amount","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"18446744073709551616","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"neighbour's amount as a JSON number","expect":"bad-amount","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":50,"hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"side is neither left nor right","expect":"receipt-form","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"top","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"hash in capital letters","expect":"receipt-form","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"50","hash":"6ABCEEA867296698847BE6C4F33C02163300845026B4A51191BA7B2B02550FA7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"nonce too short","expect":"receipt-form","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a6014","path":[{"side":"right","sum":"50","hash":"6abceea867296698847be6c4f33c02163300845026b4a51191ba7b2b02550fa7"},{"side":"right","sum":"240","hash":"418d602cdb3125fd528fcfeda7b03ceffafa5c317875e7ebcb93bbe96a27ff95"},{"side":"right","sum":"0","hash":"2902bb3d047e12abe1ba75c2df12febf23971a325b992fc8bbe3a16ac32e9a2f"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"no path","expect":"receipt-form","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"ava@example.com","balance":"110"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d"},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"400","root":"b77c51635a53ee594aac4e23e9f0967ea06a1f2d5c8cd4c02ee6581efed74387"}},{"name":"neighbour below zero","expect":"bad-amount","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"roya","balance":"380"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"-180","hash":"e3c39050b2fa8e094b33ca12850b30d8b2f5187cb809b0b50290fbdc3009a76a"},{"side":"right","sum":"50","hash":"89960b008dc6f29184e81ca549d376e5d144ae67bcb0f8de0580f947ee653e70"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"250","root":"3532466acd5ad765bed32b80555d7cc12ca5309438a7b091723eeba08b146258"}},{"name":"neighbour so big that the sum wraps","expect":"too-big","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"roya","balance":"380"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"18446744073709551436","hash":"e3c39050b2fa8e094b33ca12850b30d8b2f5187cb809b0b50290fbdc3009a76a"},{"side":"right","sum":"50","hash":"89960b008dc6f29184e81ca549d376e5d144ae67bcb0f8de0580f947ee653e70"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"250","root":"3532466acd5ad765bed32b80555d7cc12ca5309438a7b091723eeba08b146258"}},{"name":"the same with the true sum published","expect":"too-big","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"roya","balance":"380"},"receipt":{"nonce":"77fa0bb3ec6236fba0fab52524cf8ded7f07341c87ede96f8688ed433a60149d","path":[{"side":"right","sum":"18446744073709551436","hash":"e3c39050b2fa8e094b33ca12850b30d8b2f5187cb809b0b50290fbdc3009a76a"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"18446744073709551816","root":"bbd13c8776fbdc9479c8dd84f9c937d0831d80e938c87ac9b79a76205cff4f26"}},{"name":"each side told its own amount, both sides hashed","expect":"root","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"dara","balance":"50"},"receipt":{"nonce":"601597f636edc3b5fab99c1c409e85426247c8ddf595ba4ac71e05bba48f49ec","path":[{"side":"left","sum":"330","hash":"747e498d30a2e54082dcf65cffec9ee5d266e06d19da6a588db0d61274cff367"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"380","root":"f803c9de13b02f2da33148f956f707e784bd206b62917501d7d4811db579408b"}},{"name":"the same in a tree that hashes only the total","expect":"root","me":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","id":"dara","balance":"50"},"receipt":{"nonce":"601597f636edc3b5fab99c1c409e85426247c8ddf595ba4ac71e05bba48f49ec","path":[{"side":"left","sum":"330","hash":"747e498d30a2e54082dcf65cffec9ee5d266e06d19da6a588db0d61274cff367"}]},"published":{"exchange":"Example Exchange","coin":"COIN","date":"2026-12-31","total":"380","root":"4c02663222c0191119acda0f5bb7efe1e6a908b65ad47851b052931e3ed02cc6"}}],
+  tricks: [module14.default, module15.default, module17.default, module18.default, module19.default, module20.default, module21.default, module22.default, module23.default],
+});
+</script>
+</body>
+</html>
